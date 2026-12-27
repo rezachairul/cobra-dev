@@ -42,7 +42,7 @@ export default function Header() {
       <nav aria-label={nav("label")} className="mx-auto max-w-5xl rounded-3xl border border-border bg-bg/85 backdrop-blur-md">
         <div className="flex items-center justify-between gap-2 px-3 py-1.5">
           <a href="#top" aria-label={t("home")} className="flex min-h-11 items-center gap-2">
-            <Image src="/images/logo-cobradev.svg" alt="" width={32} height={32} unoptimized />
+            <Image src="/images/logo.png" alt="" width={32} height={32} />
             <span className="font-bold tracking-wider">
               COBRA<span className="text-muted">DEV</span>
             </span>

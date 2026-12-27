@@ -3,6 +3,8 @@ import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { site } from "@/content/site";
 
+export const metadata = { robots: { index: false } };
+
 export default function MaintenancePage({ params }) {
   const { locale } = use(params);
   setRequestLocale(locale);

@@ -1,22 +1,40 @@
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { buttonPrimary, buttonSecondary } from "@/components/ui/styles";
+import { buttonPrimary, buttonSecondary, card } from "@/components/ui/styles";
+import { currentlyBuilding } from "@/content/playground";
 import { site } from "@/content/site";
+
+const showTodo = process.env.NODE_ENV !== "production";
 
 export default function Hero() {
   const t = useTranslations("hero");
+  const todo = useTranslations("building");
   const locale = useLocale();
+  const building = currentlyBuilding?.[locale] || (showTodo ? todo("todo") : null);
 
   return (
-    <section id="top" className="flex min-h-svh flex-col items-center justify-center px-4 py-24 text-center">
-      <h1 className="text-[clamp(2.25rem,1.4rem+4vw,4.5rem)] font-bold leading-tight tracking-tight">
+    <section id="top" className="relative isolate flex min-h-svh flex-col items-center justify-center gap-5 overflow-hidden px-4 pb-10 pt-24 text-center">
+      <h1 className="text-[clamp(2.25rem,1.5rem+3.5vw,4rem)] font-bold leading-none tracking-tight">
         {t("name")}
-        <span className="block text-[0.55em] text-accent">{t("role")}</span>
+        <span className="mt-2 block text-[clamp(1.125rem,0.9rem+1vw,1.75rem)] leading-tight text-accent">{t("role")}</span>
       </h1>
-      <p className="mt-4 max-w-2xl text-lg text-muted">{t("tagline")}</p>
-      <div className="mt-8 flex flex-wrap justify-center gap-3">
+
+      <div className="relative aspect-[3/4] w-[min(78vw,20rem,36svh)] min-w-52 overflow-hidden rounded-t-full rounded-b-3xl border border-border bg-surface lg:w-[min(24rem,42svh)]">
+        <Image src="/images/reza.jpg" alt={t("photoAlt")} fill priority sizes="(min-width: 1024px) 384px, 78vw" className="object-cover" />
+      </div>
+
+      <p className="max-w-xl text-lg text-muted">{t("tagline")}</p>
+      <div className="flex flex-wrap justify-center gap-3">
         <a href="#projects" className={buttonPrimary}>{t("projects")}</a>
         <a href={site.cv[locale]} download className={buttonSecondary}>{t("cv")}</a>
       </div>
+
+      {building && (
+        <aside aria-label={t("building")} className={`${card} w-full max-w-xs p-4 text-left xl:absolute xl:bottom-8 xl:right-8 xl:w-64`}>
+          <p className="font-mono text-sm text-accent">{t("building")}</p>
+          <p className="mt-1">{building}</p>
+        </aside>
+      )}
     </section>
   );
 }
