@@ -1,0 +1,81 @@
+/* globals.css */
+
+@import "tailwindcss";
+
+/* dark: mengikuti class .dark (toggle), bukan preferensi OS */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #faf9fe;
+  --surface: #ffffff;
+  --text: #15121f;
+  --muted: #575170;
+  --accent: #6d28d9;
+  --on-accent: #ffffff;
+  --border: #e4e0f0;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #0b0a10;
+  --surface: #15131f;
+  --text: #f4f2fa;
+  --muted: #a9a4bc;
+  --accent: #a78bfa;
+  --on-accent: #0b0a10;
+  --border: #2a2638;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hero: lapisan peta yang disingkap (features/reveal) dan kontur latar */
+.reveal-layer {
+  mask-image: radial-gradient(circle var(--r, 0px) at var(--x, 50%) var(--y, 35%), #000 75%, transparent 100%);
+}
+
+.portrait-lines {
+  mask: url("/images/portrait.svg") center / cover no-repeat;
+}
+
+.terrain-lines {
+  mask: url("/images/terrain.svg") center / cover no-repeat;
+}

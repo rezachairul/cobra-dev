@@ -6,11 +6,9 @@ WORKDIR /app
 
 COPY package*.json ./
 
-RUN npm install
+RUN npm ci
 
 COPY . .
-
-RUN npx prisma generate
 
 EXPOSE 3000
 
