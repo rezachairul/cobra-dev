@@ -26,11 +26,16 @@
     "projects": "View Projects",
     "cv": "Download CV",
     "photoAlt": "Portrait of Reza Chairul wearing a denim jacket",
-    "building": "Currently Building"
+    "building": "Currently Building",
+    "cvIn": "Download CV ({language})",
+    "language": {
+      "en": "English",
+      "id": "Indonesian"
+    }
   },
   "about": {
     "title": "About Me",
-    "p1": "As a Full-Stack and WebGIS Developer with a background in Information Technology, I focus on developing geospatial web applications and platforms that transform complex data into interactive and useful digital solutions.",
+    "p1": "As a Full-Stack and WebGIS Developer, I focus on developing geospatial web applications and platforms that transform complex data into interactive and useful digital solutions.",
     "p2": "I have experience developing web-based systems using Laravel, React, Next.js, Tailwind CSS, MySQL, and PostgreSQL. I have also been involved in information systems and digital platforms such as the OpenSID-based Village Information System, the ITERA SDGs Center website, and an inventory management system for the PLN NP UPDK Bandar Lampung K3 Division.",
     "p3": "With a passion for geospatial technology, data visualization, and modern web system development, I continually build solutions that combine technology with the real needs of organizations and communities.",
     "focus": "Focus",
@@ -95,12 +100,8 @@
     }
   },
   "experience": {
-    "title": "Experience & Education",
+    "title": "Experience",
     "items": {
-      "gis": {
-        "title": "Started with GIS",
-        "text": "Studied Geographic Information Systems and spatial data analysis, building strong analytical foundations."
-      },
       "web": {
         "title": "Discovered Web Development",
         "text": "Learned HTML, CSS, and JavaScript to create interactive spatial data visualizations."

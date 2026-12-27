@@ -11,6 +11,8 @@ export default function Hero() {
   const t = useTranslations("hero");
   const todo = useTranslations("building");
   const locale = useLocale();
+  // bahasa halaman kalau ada, kalau tidak bahasa lain yang tersedia
+  const cvLang = site.cv[locale] ? locale : Object.keys(site.cv).find((l) => site.cv[l]);
   const building = currentlyBuilding?.[locale] || (showTodo ? todo("todo") : null);
 
   return (
@@ -29,7 +31,11 @@ export default function Hero() {
       <p className="max-w-xl text-lg text-muted">{t("tagline")}</p>
       <div className="flex flex-wrap justify-center gap-3">
         <a href="#projects" className={buttonPrimary}>{t("projects")}</a>
-        <a href={site.cv[locale]} download className={buttonSecondary}>{t("cv")}</a>
+        {cvLang && (
+          <a href={site.cv[cvLang]} hrefLang={cvLang} download className={buttonSecondary}>
+            {cvLang === locale ? t("cv") : t("cvIn", { language: t(`language.${cvLang}`) })}
+          </a>
+        )}
       </div>
 
       {building && (

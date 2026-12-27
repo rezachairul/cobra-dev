@@ -5,6 +5,9 @@ export const site = {
   github: "https://github.com/rezachairul",
   linkedin: "https://www.linkedin.com/in/reza-chairul6/",
   instagram: "https://www.instagram.com/rezachairul6/",
-  // TODO: CV versi Indonesia dan Inggris. Sementara keduanya memakai file yang sama.
-  cv: { en: "/cv/CV_RezaChairul.pdf", id: "/cv/CV_RezaChairul.pdf" },
+  // Path di public/, misalnya "/cv/CV_RezaChairul_ID.pdf". null = belum ada.
+  // Satu file saja: tombol tampil di kedua bahasa dengan keterangan bahasa file.
+  // Keduanya null: tombol CV disembunyikan.
+  // public/cv/CV_RezaChairul.pdf masih berisi template (Lorem ipsum), jadi belum dipakai.
+  cv: { en: null, id: null },
 };

@@ -13,7 +13,7 @@ export default function About() {
           <p>{t("p2")}</p>
           <p>{t("p3")}</p>
         </div>
-        {/* TODO: tambahkan klaim lama pengalaman setelah dikonfirmasi */}
+        {/* TODO: klaim lama pengalaman belum ditampilkan sampai dikonfirmasi */}
         <dl className="grid content-start gap-4 sm:grid-cols-2 lg:grid-cols-1">
           {["focus", "status"].map((key) => (
             <div key={key} className={`${card} p-4`}>
