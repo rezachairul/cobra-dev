@@ -42,15 +42,7 @@ export default function Hero() {
 
       {/* Mobile Decorative Text */}
       <div
-        className="
-          md:hidden
-          absolute
-          left-[-320px]
-          top-[40%]
-          rotate-[-90deg]
-          opacity-100
-          w-[800px]
-        "
+        className="md:hidden absolute left-[-320px] top-[40%] rotate-[-90deg] opacity-100 w-[800px]"
       >
         <TextHoverEffect text="COBRADEV" />
       </div>
@@ -64,7 +56,7 @@ export default function Hero() {
           {t.role}
         </h4>
 
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+        <p className="text-lg text-muted max-w-2xl mx-auto">
           {t.desc}
         </p>
 
@@ -74,17 +66,7 @@ export default function Hero() {
           {/* Primary Button */}
           <a
             href="#project"
-            className="
-            px-6 py-3
-            font-semibold
-            text-white
-            rounded-full
-            border border-purple-500
-            bg-gradient-to-bl from-indigo-500 via-purple-500 to-pink-500
-            transition-all duration-300
-            hover:scale-105
-            hover:shadow-[0_0_25px_rgba(168,85,247,0.8)]
-          "
+            className="px-6 py-3 font-semibold rounded-full transition bg-accent text-on-accent hover:opacity-90"
           >
             {t.projectBtn}
           </a>
@@ -92,20 +74,7 @@ export default function Hero() {
           {/* Secondary Button */}
           <a
             href="#contact"
-            className="
-            px-6 py-3
-            font-semibold
-            rounded-full
-            border border-purple-500
-            backdrop-blur-md
-            bg-white/5
-            transition-all duration-300
-            hover:scale-105
-            hover:bg-white/10
-            hover:shadow-[0_0_25px_rgba(168,85,247,0.8)]
-            bg-gradient-to-r from-indigo-400 via-purple-500 to-pink-500
-            text-transparent bg-clip-text
-          "
+            className="px-6 py-3 font-semibold rounded-full transition border border-accent text-accent hover:bg-accent/10"
           >
             {t.contactBtn}
           </a>

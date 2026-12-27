@@ -97,7 +97,7 @@ export default function Tech() {
       <div className="max-w-5xl mx-auto">
         
         {/* Title */}
-        <h2 className="text-lg md:text-xl font-medium font-mono mb-8 tracking-widest bg-gradient-to-r from-purple-400 via-fuchsia-500 to-purple-700 text-transparent bg-clip-text drop-shadow-[0_0_25px_rgba(168,85,247,0.8)]">
+        <h2 className="text-lg md:text-xl font-medium font-mono mb-8 tracking-widest text-accent">
           {sectionText[language]}
         </h2>
 
@@ -112,8 +112,8 @@ export default function Tech() {
                 border transition-all duration-300
                 ${
                   activeTab === index
-                    ? "bg-purple-100 dark:bg-purple-600/20 border-purple-500 text-purple-700 dark:text-purple-800 shadow-[0_0_12px_rgba(168,85,247,0.35)] dark:shadow-[0_0_15px_rgba(168,85,247,0.5)]"
-                    : "border-gray-300 dark:border-purple-500/20 hover:text-purple-600 dark:hover:text-purple-800"
+                    ? "bg-accent border-accent text-on-accent"
+                    : "border-border hover:text-accent"
                 }
               `}
             >
@@ -149,8 +149,8 @@ export default function Tech() {
 }
 function TechCard({ tech, Icon }) {
   return (
-    <div className="bg-[var(--card-bg)] border border-gray-200 dark:border-purple-500/20 rounded-xl p-5 flex items-center gap-2">
-      <Icon size={18} className="text-purple-800 dark:text-purple-400" aria-hidden="true" />
+    <div className="bg-surface border border-border rounded-xl p-5 flex items-center gap-2">
+      <Icon size={18} className="text-accent" aria-hidden="true" />
       {tech.name}
     </div>
   );

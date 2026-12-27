@@ -101,20 +101,14 @@ export default function Journey() {
       <div className="max-w-5xl mx-auto">
 
         {/* Title */}
-        <h2 className="text-lg md:text-xl font-medium font-mono mb-16 tracking-widest 
-        bg-gradient-to-r from-purple-400 via-fuchsia-500 to-purple-700 
-        text-transparent bg-clip-text 
-        drop-shadow-[0_0_25px_rgba(168,85,247,0.8)]">
+        <h2 className="text-lg md:text-xl font-medium font-mono mb-16 tracking-widest text-accent">
           {sectionText[language]}
         </h2>
 
         <div className="relative">
 
           {/* vertical line */}
-          <div className="absolute left-1/2 top-0 h-full w-[2px] 
-          bg-gradient-to-b from-purple-500 via-fuchsia-500 to-purple-700 
-          shadow-[0_0_20px_rgba(168,85,247,0.8)]
-          hidden md:block" />
+          <div className="absolute left-1/2 top-0 h-full w-[2px] bg-accent/40 hidden md:block" />
 
           <div className="space-y-12">
             {journeys.map((item, index) => {
@@ -130,11 +124,7 @@ export default function Journey() {
                   <div
                     className={`
                     w-full md:w-[45%]
-                    bbg-[var(--card-bg)]
-                    border border-gray-200 dark:border-purple-500/20
-                    rounded-xl p-5
-                    shadow-[0_0_20px_rgba(168,85,247,0.15)]
-                    hover:shadow-[0_0_25px_rgba(168,85,247,0.35)]
+                    bg-surface border border-border rounded-xl p-5
                     transition-all duration-500
                     ${visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}
                     `}
@@ -142,13 +132,12 @@ export default function Journey() {
                   >
                     <div className="flex items-start gap-3">
 
-                      <div className="text-2xl text-purple-800 dark:text-purple-800
-                      drop-shadow-[0_0_8px_rgba(168,85,247,0.8)]">
+                      <div className="text-2xl text-accent">
                         <Icon />
                       </div>
 
                       <div>
-                        <h3 className="text-purple-200 dark:text-purple-800 font-mono mb-1">
+                        <h3 className="text-accent font-mono mb-1">
                           {item.title}
                         </h3>
                         <p className="text-sm">

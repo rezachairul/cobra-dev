@@ -5,35 +5,64 @@
 /* dark: mengikuti class .dark (toggle), bukan preferensi OS */
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-  --card-bg: #f9fafb;
-  --border-color: rgba(168,85,247,0.2);
-  --footer-bg: #ffffff;
+  color-scheme: light;
+  --bg: #faf9fe;
+  --surface: #ffffff;
+  --text: #15121f;
+  --muted: #575170;
+  --accent: #6d28d9;
+  --on-accent: #ffffff;
+  --border: #e4e0f0;
 }
 
 .dark {
-  --background: #0a0a0a;
-  --foreground: #ededed;
-  --card-bg: #0b0b18;
-  --border-color: rgba(168,85,247,0.4);
-  --footer-bg: #0a0a0a;
+  color-scheme: dark;
+  --bg: #0b0a10;
+  --surface: #15131f;
+  --text: #f4f2fa;
+  --muted: #a9a4bc;
+  --accent: #a78bfa;
+  --on-accent: #0b0a10;
+  --border: #2a2638;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

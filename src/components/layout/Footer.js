@@ -4,15 +4,10 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="relative bg-[var(--footer-bg)] mt-10 mb-10">
+    <footer className="relative bg-surface mt-10 mb-10">
         {/* horizontal line */}
         <div
-          className="
-            absolute top-0 left-0 w-full h-[1.5px]
-            bg-gradient-to-r from-transparent via-purple-500 to-transparent
-            opacity-70
-            blur-[0.5px]
-          "
+          className="absolute top-0 left-0 w-full h-px bg-border"
         />
 
         <div className="flex flex-col items-center gap-3 text-center pt-6">

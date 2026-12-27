@@ -53,7 +53,7 @@ export default function About() {
       <div className="max-w-6xl mx-auto">
 
         {/* Title */}
-        <h2 className="text-lg md:text-xl font-medium font-mono mb-8 tracking-widest bg-gradient-to-r from-purple-400 via-fuchsia-500 to-purple-700 text-transparent bg-clip-text drop-shadow-[0_0_25px_rgba(168,85,247,0.8)]">
+        <h2 className="text-lg md:text-xl font-medium font-mono mb-8 tracking-widest text-accent">
            {t.title}
         </h2>
 
@@ -64,16 +64,7 @@ export default function About() {
           <div className="flex justify-center md:justify-start">
             <CometCard>
               <div
-                className="
-                w-64
-                rounded-xl
-                border border-purple-500/40
-                bg-[var(--card-bg)]
-                p-3
-                transition-all duration-300
-                hover:shadow-[0_0_25px_rgba(168,85,247,0.6)]
-                dark:hover:shadow-[0_0_25px_rgba(168,85,247,0.8)]
-                "
+                className="w-64 rounded-xl border border-border bg-surface p-3 transition-all duration-300"
                 style={{
                   transformStyle: "preserve-3d",
                 }}
@@ -94,7 +85,7 @@ export default function About() {
                     Reza Chairul
                   </p>
 
-                  <p className="text-xs text-purple-800 dark:text-purple-700">
+                  <p className="text-xs text-accent">
                     Full-Stack Developer
                   </p>
                 </div>
@@ -116,18 +107,12 @@ export default function About() {
               ].map((item, i) => (
                 <div
                   key={i}
-                  className="
-                    bg-[var(--card-bg)] border border-purple-500/20 rounded-lg p-4
-                    shadow-[0_0_15px_rgba(168,85,247,0.15)]
-                    hover:shadow-[0_0_20px_rgba(168,85,247,0.35)]
-                    transition-all duration-300
-                    hover:-translate-y-1
-                  "
+                  className="bg-surface border border-border rounded-lg p-4 transition-all duration-300 hover:-translate-y-1"
                 >
                   <p className="font-mono tracking-widest">
                     {item.label}
                   </p>
-                  <p className="text-purple-800 dark:text-purple-600 font-semibold mt-1">
+                  <p className="text-accent font-semibold mt-1">
                     {item.value}
                   </p>
                 </div>

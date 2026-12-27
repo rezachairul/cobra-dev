@@ -18,7 +18,7 @@ export default function Project() {
     <section id="project" className="py-20 px-6 mx-auto">
       <div className="max-w-5xl mx-auto">
         {/* Title */}
-        <h2 className="text-lg md:text-xl font-medium font-mono mb-8 tracking-widest bg-gradient-to-r from-purple-400 via-fuchsia-500 to-purple-700 text-transparent bg-clip-text drop-shadow-[0_0_25px_rgba(168,85,247,0.8)]">
+        <h2 className="text-lg md:text-xl font-medium font-mono mb-8 tracking-widest text-accent">
           {sectionText[language]}       
         </h2>
         
@@ -27,7 +27,7 @@ export default function Project() {
           {projects.map((project) => (
             <div
               key={project.id}
-              className=" bg-[var(--card-bg)] border border border-gray-200 dark:border-purple-500/20 rounded-xl overflow-hidden shadow-[0_0_15px_rgba(168,85,247,0.15)] hover:shadow-[0_0_30px_rgba(168,85,247,0.35)] hover:-translate-y-1 transition-all duration-300 group "
+              className="bg-surface border border-border rounded-xl overflow-hidden hover:-translate-y-1 transition-all duration-300 group"
             >
               {/* IMAGE */}
               <img
@@ -44,7 +44,7 @@ export default function Project() {
                   <h3 className="font-semibold leading-tight">
                     {project.title[language]}
                   </h3>
-                  <span className="text-xs text-purple-800 dark:text-purple-800">
+                  <span className="text-xs text-accent">
                     {project.year}
                   </span>
                 </div>
@@ -63,18 +63,11 @@ export default function Project() {
                       const Icon = tech.icon;
                       return (
                         <div key={i} className="relative group/tech">
-                          <Icon className="text-lg text-purple-400 dark:text-purple-800 hover:text-purple-800 dark:text-purple-800 transition" />
+                          <Icon className="text-lg text-accent hover:text-accent transition" />
 
                           {/* TOOLTIP */}
                           <span
-                            className="
-                              absolute -top-7 left-1/2 -translate-x-1/2
-                              text-[10px] px-2 py-1 rounded
-                              bg-purple-600 text-white
-                              opacity-0 group-hover/tech:opacity-100
-                              transition pointer-events-none
-                              whitespace-nowrap
-                            "
+                            className="absolute -top-7 left-1/2 -translate-x-1/2 text-[10px] px-2 py-1 rounded bg-accent/10 text-white opacity-0 group-hover/tech:opacity-100 transition pointer-events-none whitespace-nowrap"
                           >
                             {tech.name}
                           </span>
@@ -84,12 +77,12 @@ export default function Project() {
                   </div>
 
                   {/* LINKS */}
-                  <div className="flex gap-3 text-purple-400 dark:text-purple-800">
+                  <div className="flex gap-3 text-accent">
                     <a href={project.githubUrl} target="_blank">
-                      <FaGithub className="text-lg hover:text-purple-800 dark:text-purple-800" />
+                      <FaGithub className="text-lg hover:text-accent" />
                     </a>
                     <a href={project.siteUrl} target="_blank">
-                      <FaGlobe className="text-lg hover:text-purple-800 dark:text-purple-800" />
+                      <FaGlobe className="text-lg hover:text-accent" />
                     </a>
                   </div>
                 </div>
