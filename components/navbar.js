@@ -1,36 +1,17 @@
 // components/navbar.js
 
 "use client";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { useTheme } from "next-themes";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 const Navbar = () => {
   const { language, toggleLanguage } = useLanguage(); 
-  const [darkMode, setDarkMode] = useState(false);
+  const { resolvedTheme, setTheme } = useTheme();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-  const savedTheme = localStorage.getItem("theme");
-
-  if (savedTheme) {
-    document.documentElement.classList.toggle("dark", savedTheme === "dark");
-    setDarkMode(savedTheme === "dark");
-  } else {
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.classList.toggle("dark", prefersDark);
-    setDarkMode(prefersDark);
-  }
-}, []);
-
-  const toggleTheme = () => {
-    setDarkMode(prev => {
-      const newMode = !prev;
-      document.documentElement.classList.toggle("dark", newMode);
-      localStorage.setItem("theme", newMode ? "dark" : "light");
-      return newMode;
-    });
-  };
+  const toggleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
 
   const translations = {
     EN: {
@@ -92,30 +73,26 @@ const Navbar = () => {
             </button>
 
             {/* Dark Mode Button */}
-            <button onClick={toggleTheme} className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
-              {darkMode ? (
-                // Sun Icon for Light Mode
-                <svg 
+            <button onClick={toggleTheme} aria-label="Toggle theme" className="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700 transition">
+              {/* Ikon dipilih lewat CSS supaya tidak ada hydration mismatch */}
+              <svg 
                   xmlns="http://www.w3.org/2000/svg" 
                   width="22" height="22" 
                   viewBox="0 0 24 24" fill="none" 
                   stroke="currentColor" 
                   strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" 
-                  className="icon icon-tabler icons-tabler-outline icon-tabler-sun-high text-yellow-500 dark:text-yellow-300">
+                  className="hidden dark:block icon icon-tabler icons-tabler-outline icon-tabler-sun-high text-yellow-500 dark:text-yellow-300">
                   <path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656" /><path d="M6.343 17.657l-1.414 1.414" /><path d="M6.343 6.343l-1.414 -1.414" /><path d="M17.657 6.343l1.414 -1.414" /><path d="M17.657 17.657l1.414 1.414" /><path d="M4 12h-2" /><path d="M12 4v-2" /><path d="M20 12h2" /><path d="M12 20v2" />
                 </svg>
-              ) : (
-                // Moon Icon for Dark Mode
-                <svg 
+              <svg 
                   xmlns="http://www.w3.org/2000/svg" 
                   width="22" height="22" 
                   viewBox="0 0 24 24" fill="none" 
                   stroke="currentColor" 
                   strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" 
-                  className ="icon icon-tabler icons-tabler-outline icon-tabler-moon text-gray-800 dark:text-gray-800 hover:text-gray-600 dark:hover:text-gray-300 transition">
+                  className="block dark:hidden icon icon-tabler icons-tabler-outline icon-tabler-moon text-gray-800 dark:text-gray-800 hover:text-gray-600 dark:hover:text-gray-300 transition">
                   <path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
                 </svg>
-              )}
             </button>
 
             {/* Hamburger */}

@@ -2,6 +2,9 @@
 
 @import "tailwindcss";
 
+/* dark: mengikuti class .dark (toggle), bukan preferensi OS */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
