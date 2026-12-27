@@ -37,7 +37,7 @@ const Navbar = () => {
   return (
     <>
       <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl shadow-md z-50 rounded-full backdrop-blur-md border border-gray-200 dark:border-gray-700" >
-        <div className="max-w-7xl mx-auto px-6 py-1.5 md:py-2 flex justify-between items-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 md:py-2 flex justify-between items-center">
           
           {/* Logo */}
           <div className="flex items-center gap-2 tracking-widest animate-pulse">
@@ -46,13 +46,13 @@ const Navbar = () => {
                   alt="CobraDev Logo"
                   className="w-8 h-8 object-contain"
               />
-              <h1 className="text-lg md:text-xl font-bold tracking-widest">
+              <h1 className="text-base sm:text-xl font-bold tracking-wider sm:tracking-widest">
                   COBRA<span className="text-gray-400">DEV</span>
               </h1>
           </div>
 
           {/* Desktop Menu */}
-          <ul className="hidden md:flex gap-4 text-gray-800 dark:text-gray-500 font-thin text-sm">
+          <ul className="hidden lg:flex gap-4 text-gray-800 dark:text-gray-500 font-thin text-sm">
             <li><a href="#hero" className="hover:text-purple-800 dark:hover:text-purple-700">{t.home}</a></li>
             <li><a href="#about" className="hover:text-purple-800 dark:hover:text-purple-700">{t.about}</a></li>
             <li><a href="#project" className="hover:text-purple-800 dark:hover:text-purple-700">{t.project}</a></li>
@@ -62,7 +62,7 @@ const Navbar = () => {
           </ul>
 
           {/* Actions */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-1 sm:gap-3">
             
             {/* Language Button */}
             <button
@@ -96,7 +96,7 @@ const Navbar = () => {
             </button>
 
             {/* Hamburger */}
-            <button onClick={() => setMenuOpen(!menuOpen)} className="md:hidden">
+            <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu" aria-expanded={menuOpen} className="lg:hidden p-2">
               <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icclearon icon-tabler icons-tabler-outline icon-tabler-menu-2"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></svg>          
             </button>
 
@@ -114,7 +114,7 @@ const Navbar = () => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 md:hidden"
+              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
             />
 
             {/* DRAWER */}
@@ -126,7 +126,7 @@ const Navbar = () => {
               className="
                 fixed top-0 right-0 h-full
                 w-[75%]
-                md:hidden
+                lg:hidden
                 bg-white/30 dark:bg-black/30
                 border-l border-gray-200 dark:border-gray-700
                 z-50 p-6

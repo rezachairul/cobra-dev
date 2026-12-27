@@ -2,8 +2,6 @@
 
 "use client";
 // Import 
-import { useEffect, useRef, useState } from "react";
-
 import { useLanguage } from "@/context/LanguageContext";
 import { projects } from "../data/projects"
 import { FaGithub, FaGlobe } from "react-icons/fa";
@@ -34,6 +32,7 @@ export default function Project() {
               {/* IMAGE */}
               <img
                 src={project.src}
+                alt={project.title[language]}
                 className="w-full h-40 object-cover opacity-90 group-hover:opacity-100 transition"
               />
 
@@ -54,11 +53,6 @@ export default function Project() {
                 <p className="text-sm">
                   {project.excerpt[language]}
                 </p>
-
-                {/* MORE */}
-                <span className="text-sm text-purple-800 dark:text-purple-800 cursor-pointer hover:underline w-fit">
-                  more →
-                </span>
 
                 {/* BOTTOM SECTION */}
                 <div className="flex justify-between items-center mt-2">

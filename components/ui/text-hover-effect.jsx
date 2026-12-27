@@ -1,13 +1,14 @@
 // components/ui/text-hover-effect.jsx
 
 "use client";
-import React, { useRef, useEffect, useState } from "react";
+import React, { useRef, useEffect, useState, useId } from "react";
 import { motion } from "motion/react";
 
 export const TextHoverEffect = ({
   text,
   duration
 }) => {
+  const uid = useId().replace(/:/g, "");
   const svgRef = useRef(null);
   const [cursor, setCursor] = useState({ x: 0, y: 0 });
   const [hovered, setHovered] = useState(false);
@@ -16,6 +17,8 @@ export const TextHoverEffect = ({
   useEffect(() => {
     if (svgRef.current && cursor.x !== null && cursor.y !== null) {
       const svgRect = svgRef.current.getBoundingClientRect();
+      // SVG yang disembunyikan (display:none) berukuran 0, hindari 0/0
+      if (!svgRect.width || !svgRect.height) return;
       const cxPercentage = ((cursor.x - svgRect.left) / svgRect.width) * 100;
       const cyPercentage = ((cursor.y - svgRect.top) / svgRect.height) * 100;
       setMaskPosition({
@@ -38,7 +41,7 @@ export const TextHoverEffect = ({
       className="select-none drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]">
       <defs>
         <linearGradient
-          id="textGradient"
+          id={`textGradient-${uid}`}
           gradientUnits="userSpaceOnUse"
           cx="50%"
           cy="50%"
@@ -55,7 +58,7 @@ export const TextHoverEffect = ({
         </linearGradient>
 
         <motion.radialGradient
-          id="revealMask"
+          id={`revealMask-${uid}`}
           gradientUnits="userSpaceOnUse"
           r="20%"
           initial={{ cx: "50%", cy: "50%" }}
@@ -70,8 +73,8 @@ export const TextHoverEffect = ({
           <stop offset="0%" stopColor="white" />
           <stop offset="100%" stopColor="black" />
         </motion.radialGradient>
-        <mask id="textMask">
-          <rect x="0" y="0" width="100%" height="100%" fill="url(#revealMask)" />
+        <mask id={`textMask-${uid}`}>
+          <rect x="0" y="0" width="100%" height="100%" fill={`url(#revealMask-${uid})`} />
         </mask>
       </defs>
       <text
@@ -107,9 +110,9 @@ export const TextHoverEffect = ({
         y="50%"
         textAnchor="middle"
         dominantBaseline="middle"
-        stroke="url(#textGradient)"
+        stroke={`url(#textGradient-${uid})`}
         strokeWidth="0.3"
-        mask="url(#textMask)"
+        mask={`url(#textMask-${uid})`}
         className="fill-transparent font-[helvetica] text-[160px] font-bold">
         {text}
       </text>

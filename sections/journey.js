@@ -28,6 +28,7 @@ export default function Journey() {
     );
 
     if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
   }, []);
 
   const sectionText = {

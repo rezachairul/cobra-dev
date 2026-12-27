@@ -58,7 +58,7 @@ export default function About() {
         </h2>
 
         {/* Content */}
-        <div className="grid grid-cols-1 md:grid-cols-[25%_75%] gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)] gap-10 items-start">
 
           {/* Photo */}
           <div className="flex justify-center md:justify-start">

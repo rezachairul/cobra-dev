@@ -12,6 +12,7 @@ export const LanguageProvider = ({ children }) => {
 
   useEffect(() => {
     const savedLang = localStorage.getItem("lang");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- diganti next-intl di tahap 5
     if (savedLang) setLanguage(savedLang);
   }, []);
 

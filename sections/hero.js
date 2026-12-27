@@ -72,7 +72,8 @@ export default function Hero() {
         <div className="flex justify-center gap-4 mt-10">
 
           {/* Primary Button */}
-          <button
+          <a
+            href="#project"
             className="
             px-6 py-3
             font-semibold
@@ -85,11 +86,12 @@ export default function Hero() {
             hover:shadow-[0_0_25px_rgba(168,85,247,0.8)]
           "
           >
-            <a href="#project">{t.projectBtn}</a>
-          </button>
+            {t.projectBtn}
+          </a>
 
           {/* Secondary Button */}
-          <button
+          <a
+            href="#contact"
             className="
             px-6 py-3
             font-semibold
@@ -105,8 +107,8 @@ export default function Hero() {
             text-transparent bg-clip-text
           "
           >
-            <a href="#contact">{t.contactBtn}</a>
-          </button>
+            {t.contactBtn}
+          </a>
 
         </div>
       </div>
