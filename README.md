@@ -1,32 +1,33 @@
-# 🐍 CobraDev – Personal Portfolio Website
+# CobraDev
 
-This is a modern, responsive, and animated personal portfolio website built using **Next.js 14**, **Tailwind CSS**, **Framer Motion**, and other open-source libraries. It showcases professional skills, past works, and contact information with smooth UI animations and mobile-first design.
+Portofolio Reza Chairul, Full-Stack & GIS Developer.
 
----
+Next.js (App Router), React, Tailwind CSS 4, next-intl (`/en`, `/id`), next-themes. Deploy di Vercel.
 
-## 📌 Features
+## Menjalankan
 
-- ⚡ **Typewriter Effect**: Animated introduction with responsive word adjustments.
-- ✨ **Splash Screen**: Optional splash animation before content loads.
-- 🔗 **Smooth Scrolling Navigation**: Navigate between sections effortlessly.
-- 💼 **About Section**: Profile card with animated text and hover effects.
-- 🛠️ **Works Section**: Showcase of projects (add your real ones).
-- 🧠 **Skills Section**: Display of tech stack and tools.
-- 📬 **Contact Section**: Easily reachable social/contact links.
-- 📱 **Mobile-Responsive**: Optimized for all screen sizes.
-- 🎨 **Custom Components**: Like `BlurText`, `TextRevealCard`, `FloatingDock`.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run lint
+npm run build
+```
 
----
+Atau dengan Docker: `docker compose up --build`.
 
-## 🧑‍💻 Technologies Used
+## Struktur
 
-- [Next.js 14](https://nextjs.org/)
-- [React 18](https://react.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [Framer Motion](https://www.framer.com/motion/)
-- [React Scroll](https://www.npmjs.com/package/react-scroll)
-- [Tabler Icons](https://tabler.io/icons)
+```
+src/app/[locale]/    halaman per bahasa
+src/components/      layout, sections, ui
+src/features/reveal/ efek peta di hero
+src/content/         proyek, skill, timeline, link kontak
+src/messages/        en.json, id.json (semua teks)
+public/images, cv/
+scripts/contours.py  membuat ulang SVG kontur jika foto diganti (butuh Pillow)
+```
 
----
+## Mengisi konten
 
-## 🚀 Getting Started
+Cari `TODO` di `src/content/`. Tombol demo/repo muncul jika `siteUrl`/`githubUrl` diisi.
+Detail proyek yang kosong, Playground, dan Currently Building hanya tampil saat development.
