@@ -66,3 +66,16 @@ body {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Hero: lapisan peta yang disingkap (features/reveal) dan kontur latar */
+.reveal-layer {
+  mask-image: radial-gradient(circle var(--r, 0px) at var(--x, 50%) var(--y, 35%), #000 75%, transparent 100%);
+}
+
+.portrait-lines {
+  mask: url("/images/portrait.svg") center / cover no-repeat;
+}
+
+.terrain-lines {
+  mask: url("/images/terrain.svg") center / cover no-repeat;
+}
