@@ -1,158 +1,75 @@
-// src/components/layout/Header.js
-
 "use client";
-import { useState } from "react";
-import { useTheme } from "next-themes";
-import { useLanguage } from "@/context/LanguageContext";
-import { motion, AnimatePresence } from "motion/react";
 
-const Navbar = () => {
-  const { language, toggleLanguage } = useLanguage(); 
-  const { resolvedTheme, setTheme } = useTheme();
-  const [menuOpen, setMenuOpen] = useState(false);
+import { useEffect, useState } from "react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { FiMenu, FiX } from "react-icons/fi";
+import LangSwitch from "./LangSwitch";
+import ThemeToggle from "./ThemeToggle";
+import { iconButton } from "@/components/ui/styles";
 
-  const toggleTheme = () => setTheme(resolvedTheme === "dark" ? "light" : "dark");
+const links = ["about", "projects", "skills", "experience", "contact"];
 
-  const translations = {
-    EN: {
-      home: "HOME",
-      about: "ABOUT",
-      project: "PROJECT",
-      tech: "TECH",
-      journey: "JOURNEY",
-      contact: "CONTACT",
-    },
-    ID: {
-      home: "BERANDA",
-      about: "TENTANG",
-      project: "PROYEK",
-      tech: "TEKNOLOGI",
-      journey: "PERJALANAN",
-      contact: "KONTAK",
-    }
-  };
+export default function Header() {
+  const t = useTranslations("header");
+  const nav = useTranslations("nav");
+  const [open, setOpen] = useState(false);
 
-  const t = translations[language];
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const items = links.map((key) => (
+    <li key={key}>
+      <a
+        href={`#${key}`}
+        onClick={() => setOpen(false)}
+        className="flex min-h-11 min-w-11 items-center px-3 text-muted hover:text-accent transition"
+      >
+        {nav(key)}
+      </a>
+    </li>
+  ));
 
   return (
-    <>
-      <nav className="fixed top-4 left-1/2 -translate-x-1/2 w-[90%] max-w-5xl z-50 rounded-full backdrop-blur-md border border-border" >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-1.5 md:py-2 flex justify-between items-center">
-          
-          {/* Logo */}
-          <div className="flex items-center gap-2 tracking-widest animate-pulse">
-              <img
-                  src="/assets/img/logo-cobradev.svg"
-                  alt="CobraDev Logo"
-                  className="w-8 h-8 object-contain"
-              />
-              <h1 className="text-base sm:text-xl font-bold tracking-wider sm:tracking-widest">
-                  COBRA<span className="text-muted">DEV</span>
-              </h1>
-          </div>
+    <header className="fixed inset-x-0 top-3 z-50 px-3">
+      <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-16 focus:rounded-lg focus:bg-surface focus:p-3">
+        {t("skip")}
+      </a>
+      <nav aria-label={nav("label")} className="mx-auto max-w-5xl rounded-3xl border border-border bg-bg/85 backdrop-blur-md">
+        <div className="flex items-center justify-between gap-2 px-3 py-1.5">
+          <a href="#top" aria-label={t("home")} className="flex min-h-11 items-center gap-2">
+            <Image src="/images/logo-cobradev.svg" alt="" width={32} height={32} unoptimized />
+            <span className="font-bold tracking-wider">
+              COBRA<span className="text-muted">DEV</span>
+            </span>
+          </a>
 
-          {/* Desktop Menu */}
-          <ul className="hidden lg:flex gap-4 text-muted font-thin text-sm">
-            <li><a href="#hero" className="hover:text-accent">{t.home}</a></li>
-            <li><a href="#about" className="hover:text-accent">{t.about}</a></li>
-            <li><a href="#project" className="hover:text-accent">{t.project}</a></li>
-            <li><a href="#tech" className="hover:text-accent">{t.tech}</a></li>
-            <li><a href="#journey" className="hover:text-accent">{t.journey}</a></li>
-            <li><a href="#contact" className="hover:text-accent">{t.contact}</a></li>
-          </ul>
+          <ul className="hidden lg:flex text-sm">{items}</ul>
 
-          {/* Actions */}
-          <div className="flex items-center gap-1 sm:gap-3">
-            
-            {/* Language Button */}
+          <div className="flex items-center gap-1">
+            <LangSwitch label={t("switchLanguage")} />
+            <ThemeToggle label={t("theme")} />
             <button
-              onClick={toggleLanguage}
-              className="px-3 py-1 border rounded-full text-sm"
+              type="button"
+              className={`${iconButton} lg:hidden`}
+              aria-label={open ? t("closeMenu") : t("menu")}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              onClick={() => setOpen(!open)}
             >
-              {language}
+              {open ? <FiX className="size-6" aria-hidden="true" /> : <FiMenu className="size-6" aria-hidden="true" />}
             </button>
-
-            {/* Dark Mode Button */}
-            <button onClick={toggleTheme} aria-label="Toggle theme" className="p-2 rounded-full hover:bg-accent/10 transition">
-              {/* Ikon dipilih lewat CSS supaya tidak ada hydration mismatch */}
-              <svg 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  width="22" height="22" 
-                  viewBox="0 0 24 24" fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" 
-                  className="hidden dark:block icon icon-tabler icons-tabler-outline icon-tabler-sun-high text-accent">
-                  <path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M14.828 14.828a4 4 0 1 0 -5.656 -5.656a4 4 0 0 0 5.656 5.656" /><path d="M6.343 17.657l-1.414 1.414" /><path d="M6.343 6.343l-1.414 -1.414" /><path d="M17.657 6.343l1.414 -1.414" /><path d="M17.657 17.657l1.414 1.414" /><path d="M4 12h-2" /><path d="M12 4v-2" /><path d="M20 12h2" /><path d="M12 20v2" />
-                </svg>
-              <svg 
-                  xmlns="http://www.w3.org/2000/svg" 
-                  width="22" height="22" 
-                  viewBox="0 0 24 24" fill="none" 
-                  stroke="currentColor" 
-                  strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" 
-                  className="block dark:hidden icon icon-tabler icons-tabler-outline icon-tabler-moon text-muted hover:text-muted transition">
-                  <path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008" />
-                </svg>
-            </button>
-
-            {/* Hamburger */}
-            <button onClick={() => setMenuOpen(!menuOpen)} aria-label="Menu" aria-expanded={menuOpen} className="lg:hidden p-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icclearon icon-tabler icons-tabler-outline icon-tabler-menu-2"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M4 6l16 0" /><path d="M4 12l16 0" /><path d="M4 18l16 0" /></svg>          
-            </button>
-
           </div>
         </div>
+
+        <ul id="mobile-menu" className={`${open ? "flex" : "hidden"} lg:hidden flex-col border-t border-border p-2`}>
+          {items}
+        </ul>
       </nav>
-
-      {/* OVERLAY + DRAWER */}
-      <AnimatePresence>
-        {menuOpen && (
-          <>
-            {/* BACKDROP BLUR */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setMenuOpen(false)}
-              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 lg:hidden"
-            />
-
-            {/* DRAWER */}
-            <motion.div
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 120 }}
-              className="fixed top-0 right-0 h-full w-[75%] lg:hidden bg-white/30 border-l border-border z-50 p-6 backdrop-blur-xl"
-            >
-              {/* Close */}
-                <motion.button
-                  onClick={() => setMenuOpen(false)}
-                  initial={{ rotate: -90, opacity: 0 }}
-                  animate={{ rotate: 0, opacity: 1 }}
-                  exit={{ rotate: 90, opacity: 0 }}
-                  whileHover={{ rotate: 90, scale: 1.1 }}
-                  transition={{ duration: 0.3 }}
-                  className="absolute -left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full backdrop-blur-md bg-white/20 border border-border flex items-center justify-center"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-x"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
-                </motion.button>
-
-              {/* Menu */}
-              <ul className="flex flex-col gap-6 text-lg text-muted">
-                <li><a href="#hero" className="hover:text-accent" onClick={() => setMenuOpen(false)}>{t.home}</a></li>
-                <li><a href="#about" className="hover:text-accent" onClick={() => setMenuOpen(false)}>{t.about}</a></li>
-                <li><a href="#project" className="hover:text-accent" onClick={() => setMenuOpen(false)}>{t.project}</a></li>
-                <li><a href="#tech" className="hover:text-accent" onClick={() => setMenuOpen(false)}>{t.tech}</a></li>
-                <li><a href="#journey" className="hover:text-accent" onClick={() => setMenuOpen(false)}>{t.journey}</a></li>
-                <li><a href="#contact" className="hover:text-accent" onClick={() => setMenuOpen(false)}>{t.contact}</a></li>
-              </ul>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
-    </>
+    </header>
   );
-};
-
-export default Navbar;
+}

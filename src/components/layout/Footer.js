@@ -1,36 +1,11 @@
-// src/components/layout/Footer.js
-
-import Link from "next/link";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
+  const t = useTranslations("footer");
+
   return (
-    <footer className="relative bg-surface mt-10 mb-10">
-        {/* horizontal line */}
-        <div
-          className="absolute top-0 left-0 w-full h-px bg-border"
-        />
-
-        <div className="flex flex-col items-center gap-3 text-center pt-6">
-
-          {/* Logo */}
-          <div className="flex items-center gap-2 tracking-widest">
-            <img
-              src="/assets/img/logo-cobradev.svg"
-              alt="CobraDev Logo"
-              className="w-8 h-8 object-contain"
-            />
-
-            <h1 className="text-lg md:text-xl font-bold tracking-widest">
-              COBRADEV
-            </h1>
-          </div>
-
-          {/* Copyright */}
-          <p className="text-xs">
-            © {new Date().getFullYear()} COBRADEV — Built with Honor & Respect
-          </p>
-
-        </div>
+    <footer className="border-t border-border px-4 py-8 text-center text-sm text-muted">
+      © {new Date().getFullYear()} COBRADEV — {t("tagline")}
     </footer>
   );
 }

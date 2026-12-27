@@ -1,98 +1,93 @@
-// src/components/sections/Projects.js
+import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { FiExternalLink, FiGithub } from "react-icons/fi";
+import Section from "@/components/ui/Section";
+import { buttonSecondary, card } from "@/components/ui/styles";
+import { projects } from "@/content/projects";
 
-"use client";
-// Import 
-import { useLanguage } from "@/context/LanguageContext";
-import { projects } from "@/content/projects"
-import { FaGithub, FaGlobe } from "react-icons/fa";
+// Baris detail yang kosong hanya tampil (sebagai TODO) saat development.
+const showTodo = process.env.NODE_ENV !== "production";
 
-// Export
-export default function Project() {
-  const { language } = useLanguage();
-  const sectionText = {
-    EN: "Projects",
-    ID: "Proyek"
-  };  
+export default function Projects() {
+  const t = useTranslations("projects");
+  const locale = useLocale();
+
+  const links = (project, name) => (
+    <div className="flex flex-wrap gap-3 empty:hidden">
+      {project.siteUrl && (
+        <a href={project.siteUrl} target="_blank" rel="noopener noreferrer" className={buttonSecondary} aria-label={t("demoLabel", { name })}>
+          <FiExternalLink aria-hidden="true" /> {t("demo")}
+        </a>
+      )}
+      {project.githubUrl && (
+        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className={buttonSecondary} aria-label={t("repoLabel", { name })}>
+          <FiGithub aria-hidden="true" /> {t("repo")}
+        </a>
+      )}
+    </div>
+  );
 
   return (
-    <section id="project" className="py-20 px-6 mx-auto">
-      <div className="max-w-5xl mx-auto">
-        {/* Title */}
-        <h2 className="text-lg md:text-xl font-medium font-mono mb-8 tracking-widest text-accent">
-          {sectionText[language]}       
-        </h2>
-        
-        {/* data */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="bg-surface border border-border rounded-xl overflow-hidden hover:-translate-y-1 transition-all duration-300 group"
-            >
-              {/* IMAGE */}
-              <img
-                src={project.src}
-                alt={project.title[language]}
-                className="w-full h-40 object-cover opacity-90 group-hover:opacity-100 transition"
-              />
-
-              {/* CONTENT */}
-              <div className="p-4 flex flex-col gap-3">
-                
-                {/* TITLE + YEAR */}
-                <div className="flex justify-between items-start">
-                  <h3 className="font-semibold leading-tight">
-                    {project.title[language]}
-                  </h3>
-                  <span className="text-xs text-accent">
-                    {project.year}
-                  </span>
-                </div>
-
-                {/* EXCERPT */}
-                <p className="text-sm">
-                  {project.excerpt[language]}
-                </p>
-
-                {/* BOTTOM SECTION */}
-                <div className="flex justify-between items-center mt-2">
-                  
-                  {/* TECH STACK */}
-                  <div className="flex gap-2">
-                    {project.technologies.map((tech, i) => {
-                      const Icon = tech.icon;
-                      return (
-                        <div key={i} className="relative group/tech">
-                          <Icon className="text-lg text-accent hover:text-accent transition" />
-
-                          {/* TOOLTIP */}
-                          <span
-                            className="absolute -top-7 left-1/2 -translate-x-1/2 text-[10px] px-2 py-1 rounded bg-accent/10 text-white opacity-0 group-hover/tech:opacity-100 transition pointer-events-none whitespace-nowrap"
-                          >
-                            {tech.name}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-
-                  {/* LINKS */}
-                  <div className="flex gap-3 text-accent">
-                    <a href={project.githubUrl} target="_blank">
-                      <FaGithub className="text-lg hover:text-accent" />
-                    </a>
-                    <a href={project.siteUrl} target="_blank">
-                      <FaGlobe className="text-lg hover:text-accent" />
-                    </a>
-                  </div>
-                </div>
-
+    <Section id="projects" title={t("title")}>
+      <div className="grid gap-6 md:grid-cols-2">
+        {projects.filter((p) => p.featured).map((project) => {
+          const name = t(`items.${project.slug}.title`);
+          return (
+            <article key={project.slug} className={`${card} flex flex-col overflow-hidden`}>
+              <div className="relative aspect-video">
+                <Image
+                  src={`/images/projects/${project.image}`}
+                  alt={t("imageAlt", { name })}
+                  fill
+                  sizes="(min-width: 1200px) 588px, (min-width: 768px) 50vw, 100vw"
+                  className="object-cover object-top"
+                />
               </div>
-            </div>
-          ))}
-        </div>
+              <div className="flex grow flex-col gap-4 p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-semibold">{name}</h3>
+                  <span className="font-mono text-sm text-accent">{project.year}</span>
+                </div>
+                <p>{t(`items.${project.slug}.excerpt`)}</p>
+                <dl className="space-y-1 empty:hidden">
+                  {["problem", "role", "result"].map((field) => {
+                    const value = project.details?.[locale]?.[field];
+                    if (!value && !showTodo) return null;
+                    return (
+                      <div key={field}>
+                        <dt className="inline font-semibold">{t(field)}: </dt>
+                        <dd className="inline text-muted">{value || t("todo")}</dd>
+                      </div>
+                    );
+                  })}
+                </dl>
+                <ul className="flex flex-wrap gap-2 font-mono text-sm text-muted">
+                  {project.stack.map((s) => (
+                    <li key={s} className="rounded-full border border-border px-3 py-1">{s}</li>
+                  ))}
+                </ul>
+                {links(project, name)}
+              </div>
+            </article>
+          );
+        })}
+      </div>
 
-      </div>      
-    </section>
+      <h3 className="mb-4 mt-12 text-xl font-semibold">{t("more")}</h3>
+      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {projects.filter((p) => !p.featured).map((project) => {
+          const name = t(`items.${project.slug}.title`);
+          return (
+            <li key={project.slug} className={`${card} flex flex-col gap-2 p-4`}>
+              <span className="font-mono text-sm text-accent">{project.year}</span>
+              <h4 className="font-semibold">{name}</h4>
+              <p className="text-muted">{t(`items.${project.slug}.excerpt`)}</p>
+              <p className="font-mono text-sm text-muted">{project.stack.join(" · ")}</p>
+              {links(project, name)}
+            </li>
+          );
+        })}
+      </ul>
+    </Section>
   );
 }

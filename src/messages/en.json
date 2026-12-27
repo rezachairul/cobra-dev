@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "title": "Reza Chairul — Full-Stack & GIS Developer",
+    "description": "Portfolio of Reza Chairul, a Full-Stack & GIS Developer building web applications and geospatial platforms."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "about": "About",
+    "projects": "Projects",
+    "skills": "Skills",
+    "experience": "Experience",
+    "contact": "Contact"
+  },
+  "header": {
+    "home": "CobraDev, back to top",
+    "menu": "Open menu",
+    "closeMenu": "Close menu",
+    "theme": "Toggle light or dark theme",
+    "switchLanguage": "Ganti ke Bahasa Indonesia",
+    "skip": "Skip to content"
+  },
+  "hero": {
+    "name": "Reza Chairul",
+    "role": "Full-Stack & GIS Developer",
+    "tagline": "I build web applications and geospatial platforms that turn complex data into interactive digital solutions.",
+    "projects": "View Projects",
+    "cv": "Download CV",
+    "photoAlt": "Portrait of Reza Chairul wearing a denim jacket",
+    "building": "Currently Building"
+  },
+  "about": {
+    "title": "About Me",
+    "p1": "As a Full-Stack and WebGIS Developer with a background in Information Technology, I focus on developing geospatial web applications and platforms that transform complex data into interactive and useful digital solutions.",
+    "p2": "I have experience developing web-based systems using Laravel, React, Next.js, Tailwind CSS, MySQL, and PostgreSQL. I have also been involved in information systems and digital platforms such as the OpenSID-based Village Information System, the ITERA SDGs Center website, and an inventory management system for the PLN NP UPDK Bandar Lampung K3 Division.",
+    "p3": "With a passion for geospatial technology, data visualization, and modern web system development, I continually build solutions that combine technology with the real needs of organizations and communities.",
+    "focus": "Focus",
+    "focusValue": "GIS & Full-Stack",
+    "status": "Status",
+    "statusValue": "Available"
+  },
+  "projects": {
+    "title": "Selected Projects",
+    "more": "Other projects",
+    "demo": "Demo",
+    "repo": "Repository",
+    "demoLabel": "Demo of {name}",
+    "repoLabel": "Repository of {name}",
+    "imageAlt": "Screenshot of {name}",
+    "problem": "Problem",
+    "role": "Role",
+    "result": "Result",
+    "todo": "TODO: not filled in yet",
+    "items": {
+      "web-profile-cobradev": {
+        "title": "CobraDev Profile Website",
+        "excerpt": "Personal profile website for CobraDev."
+      },
+      "web-profile-ukmbsm": {
+        "title": "UKMBSM ITERA Profile Website",
+        "excerpt": "Profile website for UKMBSM ITERA."
+      },
+      "locatorgis": {
+        "title": "LocatorGIS Platform",
+        "excerpt": "Web-based GIS platform for spatial data visualization."
+      },
+      "pln-np-updk-bandar-lampung": {
+        "title": "PLN NP UPDK Bandar Lampung System",
+        "excerpt": "Inventory management system for PLN NP UPDK Bandar Lampung."
+      },
+      "web-muse": {
+        "title": "Muse Website",
+        "excerpt": "Static website for the Muse project."
+      },
+      "game-star-war-ship": {
+        "title": "Star War Ship Game",
+        "excerpt": "A simple 2D shooting game built with Python."
+      },
+      "sdgs-center-itera": {
+        "title": "SDGs Center ITERA Platform",
+        "excerpt": "Web platform for the SDGs Center ITERA information system."
+      },
+      "ui-ux-ruang-nada": {
+        "title": "Ruang Nada UI/UX Design",
+        "excerpt": "UI/UX design for the Ruang Nada music platform."
+      }
+    }
+  },
+  "skills": {
+    "title": "Skills",
+    "groups": {
+      "frontend": "Frontend & Mobile",
+      "backend": "Backend",
+      "gis": "GIS",
+      "tools": "Tools"
+    }
+  },
+  "experience": {
+    "title": "Experience & Education",
+    "items": {
+      "gis": {
+        "title": "Started with GIS",
+        "text": "Studied Geographic Information Systems and spatial data analysis, building strong analytical foundations."
+      },
+      "web": {
+        "title": "Discovered Web Development",
+        "text": "Learned HTML, CSS, and JavaScript to create interactive spatial data visualizations."
+      },
+      "webgis": {
+        "title": "Built WebGIS Projects",
+        "text": "Developed mapping applications integrating geospatial data with modern frontend tools."
+      },
+      "fullstack": {
+        "title": "Full-Stack Development",
+        "text": "Expanded into backend using PHP, Laravel, and relational databases."
+      },
+      "now": {
+        "title": "Current Focus",
+        "text": "Building modern full-stack web apps with React, Tailwind, and scalable architecture."
+      }
+    }
+  },
+  "playground": {
+    "title": "Playground",
+    "todo": "TODO: add experiments and open source work"
+  },
+  "building": {
+    "todo": "TODO: what are you building now?"
+  },
+  "contact": {
+    "title": "Contact",
+    "heading": "Let's Build Something Great Together",
+    "text": "I'm always open to collaboration, project discussions, or just sharing ideas about technology and software development.",
+    "email": "Email me"
+  },
+  "footer": {
+    "tagline": "Built with Honor & Respect"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "back": "Back to home"
+  },
+  "error": {
+    "title": "Something went wrong",
+    "retry": "Try again"
+  },
+  "maintenance": {
+    "title": "System evolution",
+    "text": "We are rebuilding and improving the site. Thank you for your patience.",
+    "urgent": "For urgent inquiries:"
+  }
+}

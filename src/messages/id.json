@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "title": "Reza Chairul — Full-Stack & GIS Developer",
+    "description": "Portofolio Reza Chairul, Full-Stack & GIS Developer yang membangun aplikasi web dan platform geospasial."
+  },
+  "nav": {
+    "label": "Navigasi utama",
+    "about": "Tentang",
+    "projects": "Proyek",
+    "skills": "Keahlian",
+    "experience": "Pengalaman",
+    "contact": "Kontak"
+  },
+  "header": {
+    "home": "CobraDev, ke atas",
+    "menu": "Buka menu",
+    "closeMenu": "Tutup menu",
+    "theme": "Ganti tema terang atau gelap",
+    "switchLanguage": "Switch to English",
+    "skip": "Lewati ke konten"
+  },
+  "hero": {
+    "name": "Reza Chairul",
+    "role": "Full-Stack & GIS Developer",
+    "tagline": "Saya membangun aplikasi web dan platform geospasial yang mengubah data kompleks menjadi solusi digital interaktif.",
+    "projects": "Lihat Proyek",
+    "cv": "Unduh CV",
+    "photoAlt": "Potret Reza Chairul mengenakan jaket denim",
+    "building": "Sedang Dikerjakan"
+  },
+  "about": {
+    "title": "Tentang Saya",
+    "p1": "Sebagai Full-Stack dan WebGIS Developer dengan latar belakang Teknik Informatika, saya berfokus pada pengembangan aplikasi web dan platform geospasial yang mengubah data kompleks menjadi solusi digital yang interaktif dan bermanfaat.",
+    "p2": "Saya berpengalaman mengembangkan sistem berbasis web menggunakan Laravel, React, Next.js, Tailwind CSS, MySQL, dan PostgreSQL, serta terlibat dalam pengembangan sistem informasi dan platform digital seperti Sistem Informasi Desa berbasis OpenSID, website SDGs Center ITERA, dan sistem manajemen inventaris untuk Divisi K3 PLN NP UPDK Bandar Lampung.",
+    "p3": "Dengan minat pada teknologi geospasial, visualisasi data, dan pengembangan sistem web modern, saya terus mengembangkan solusi yang menggabungkan teknologi dengan kebutuhan nyata organisasi dan masyarakat.",
+    "focus": "Fokus",
+    "focusValue": "GIS & Full-Stack",
+    "status": "Status",
+    "statusValue": "Tersedia"
+  },
+  "projects": {
+    "title": "Proyek Pilihan",
+    "more": "Proyek lainnya",
+    "demo": "Demo",
+    "repo": "Repositori",
+    "demoLabel": "Demo {name}",
+    "repoLabel": "Repositori {name}",
+    "imageAlt": "Tangkapan layar {name}",
+    "problem": "Masalah",
+    "role": "Peran",
+    "result": "Hasil",
+    "todo": "TODO: belum diisi",
+    "items": {
+      "web-profile-cobradev": {
+        "title": "Web Profil CobraDev",
+        "excerpt": "Website profil pribadi CobraDev."
+      },
+      "web-profile-ukmbsm": {
+        "title": "Web Profil UKMBSM ITERA",
+        "excerpt": "Website profil UKMBSM ITERA."
+      },
+      "locatorgis": {
+        "title": "Platform LocatorGIS",
+        "excerpt": "Platform WebGIS untuk visualisasi data spasial."
+      },
+      "pln-np-updk-bandar-lampung": {
+        "title": "Sistem PLN NP UPDK Bandar Lampung",
+        "excerpt": "Sistem manajemen inventaris PLN NP UPDK Bandar Lampung."
+      },
+      "web-muse": {
+        "title": "Website Muse",
+        "excerpt": "Website statis untuk proyek Muse."
+      },
+      "game-star-war-ship": {
+        "title": "Game Star War Ship",
+        "excerpt": "Game tembak-tembakan 2D sederhana menggunakan Python."
+      },
+      "sdgs-center-itera": {
+        "title": "Platform SDGs Center ITERA",
+        "excerpt": "Platform web untuk sistem informasi SDGs Center ITERA."
+      },
+      "ui-ux-ruang-nada": {
+        "title": "Desain UI/UX Ruang Nada",
+        "excerpt": "Desain UI/UX untuk platform musik Ruang Nada."
+      }
+    }
+  },
+  "skills": {
+    "title": "Keahlian",
+    "groups": {
+      "frontend": "Frontend & Mobile",
+      "backend": "Backend",
+      "gis": "GIS",
+      "tools": "Tools"
+    }
+  },
+  "experience": {
+    "title": "Pengalaman & Pendidikan",
+    "items": {
+      "gis": {
+        "title": "Awal dengan GIS",
+        "text": "Mempelajari Sistem Informasi Geografis dan analisis data spasial sebagai fondasi analitis yang kuat."
+      },
+      "web": {
+        "title": "Mengenal Web Development",
+        "text": "Belajar HTML, CSS, dan JavaScript untuk membuat visualisasi data spasial yang interaktif."
+      },
+      "webgis": {
+        "title": "Membangun Proyek WebGIS",
+        "text": "Mengembangkan aplikasi peta dengan integrasi data geospasial dan teknologi frontend modern."
+      },
+      "fullstack": {
+        "title": "Full-Stack Development",
+        "text": "Mengembangkan backend menggunakan PHP, Laravel, dan database relasional."
+      },
+      "now": {
+        "title": "Fokus Saat Ini",
+        "text": "Membangun aplikasi web full-stack modern dengan React, Tailwind, dan arsitektur scalable."
+      }
+    }
+  },
+  "playground": {
+    "title": "Playground",
+    "todo": "TODO: isi eksperimen dan open source"
+  },
+  "building": {
+    "todo": "TODO: sedang membangun apa?"
+  },
+  "contact": {
+    "title": "Kontak",
+    "heading": "Mari Bangun Sesuatu yang Hebat Bersama",
+    "text": "Saya selalu terbuka untuk kolaborasi, diskusi proyek, atau sekadar berbagi ide tentang teknologi dan pengembangan software.",
+    "email": "Kirim email"
+  },
+  "footer": {
+    "tagline": "Dibuat dengan Kehormatan & Rasa Hormat"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "back": "Kembali ke beranda"
+  },
+  "error": {
+    "title": "Terjadi kesalahan",
+    "retry": "Coba lagi"
+  },
+  "maintenance": {
+    "title": "Sedang dikembangkan",
+    "text": "Situs sedang dibangun ulang dan ditingkatkan. Terima kasih atas kesabaran Anda.",
+    "urgent": "Untuk keperluan mendesak:"
+  }
+}
