@@ -6,14 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "studio": "DATABASE_URL=\"mysql://root:password@localhost:3307/cobradev\" prisma studio"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@prisma/client": "^7.4.2",
     "@tabler/icons-react": "^3.38.0",
     "clsx": "^2.1.1",
-    "framer-motion": "^12.38.0",
     "motion": "^12.35.2",
     "next": "16.5.3",
     "next-themes": "^0.4.6",
@@ -29,7 +26,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
-    "prisma": "^7.4.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
