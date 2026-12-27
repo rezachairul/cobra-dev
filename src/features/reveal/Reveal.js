@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { createLiquid } from "./liquid";
 
 const RADIUS = 0.3; // relatif terhadap lebar foto
 
@@ -9,10 +10,14 @@ const RADIUS = 0.3; // relatif terhadap lebar foto
 export default function Reveal({ children, className = "" }) {
   const rootRef = useRef(null);
   const layerRef = useRef(null);
+  const canvasRef = useRef(null);
 
   useEffect(() => {
     const root = rootRef.current;
     const layer = layerRef.current;
+    // canvas jika bisa; kalau tidak, CSS mask pada layer
+    const liquid = createLiquid(canvasRef.current, "/images/portrait.svg");
+    if (liquid) layer.hidden = true;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const noHover = window.matchMedia("(hover: none)");
 
@@ -22,7 +27,8 @@ export default function Reveal({ children, className = "" }) {
     let visible = false;
     let lastInput = -Infinity;
 
-    const draw = () => {
+    const draw = (time) => {
+      if (liquid) return liquid.draw(pos.x, pos.y, pos.r, time);
       layer.style.setProperty("--x", `${pos.x * 100}%`);
       layer.style.setProperty("--y", `${pos.y * 100}%`);
       layer.style.setProperty("--r", `${pos.r * root.clientWidth}px`);
@@ -92,6 +98,7 @@ export default function Reveal({ children, className = "" }) {
 
     return () => {
       stop();
+      liquid?.destroy();
       observer.disconnect();
       root.removeEventListener("pointermove", onMove);
       root.removeEventListener("pointerdown", onMove);
@@ -107,6 +114,7 @@ export default function Reveal({ children, className = "" }) {
       <div ref={layerRef} aria-hidden="true" className="reveal-layer pointer-events-none absolute inset-0 bg-surface motion-reduce:hidden">
         <div className="portrait-lines absolute inset-0 bg-accent" />
       </div>
+      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full motion-reduce:hidden" />
     </div>
   );
 }
