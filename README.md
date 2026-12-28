@@ -80,7 +80,7 @@ Semua isi `public/` bisa diunduh siapa saja. Periksa dulu data pribadi di PDF.
 ```
 src/app/[locale]/    halaman per bahasa
 src/components/      layout, sections, ui
-src/features/reveal/ efek peta di hero
+src/features/reveal/ reveal hero (WebGL, cadangan Canvas 2D)
 src/content/         data
 src/messages/        terjemahan
 ```
