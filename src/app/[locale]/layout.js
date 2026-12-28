@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
@@ -6,9 +6,6 @@ import { ThemeProvider } from "next-themes";
 import { site } from "@/content/site";
 import { routing } from "@/i18n/routing";
 import "../globals.css";
-
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], preload: false });
 
 const display = Space_Grotesk({ variable: "--font-space", subsets: ["latin"] });
 const label = JetBrains_Mono({ variable: "--font-jet", subsets: ["latin"], preload: false });
@@ -54,7 +51,7 @@ export default async function LocaleLayout({ children, params }) {
 
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} ${display.variable} ${label.variable} antialiased`}>
+      <body className={`${display.variable} ${label.variable} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider messages={{ nav, header, error }}>{children}</NextIntlClientProvider>
         </ThemeProvider>

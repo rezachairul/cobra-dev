@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { photo } from "@/content/photo";
+import { site } from "@/content/site";
 import { buildRings, VIEW } from "./geometry";
 
-const PHOTO_RATIO = photo.height / photo.width;
+const PHOTO_RATIO = site.hero.base.height / site.hero.base.width;
 const still = buildRings({ yaw: -0.25 });
 
 const box = {

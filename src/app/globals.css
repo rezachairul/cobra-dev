@@ -35,8 +35,8 @@
   --color-accent: var(--accent);
   --color-on-accent: var(--on-accent);
   --color-border: var(--border);
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-space), system-ui, sans-serif;
+  --font-mono: var(--font-jet), ui-monospace, monospace;
   --font-display: var(--font-space), system-ui, sans-serif;
   --font-label: var(--font-jet), ui-monospace, monospace;
 }
@@ -69,26 +69,9 @@ body {
   }
 }
 
-/* Hero: lapisan peta yang disingkap (features/reveal) dan kontur latar */
-.reveal-layer {
-  mask-image: radial-gradient(circle var(--r, 0px) at var(--x, 50%) var(--y, 35%), #000 75%, transparent 100%);
-}
-
-.portrait-lines {
-  mask-position: center;
-  mask-size: cover;
-  mask-repeat: no-repeat;
-}
-
+/* Hero: kontur latar */
 .terrain-lines {
   mask: url("/images/terrain.svg") center / cover no-repeat;
-}
-
-/* siluet foto untuk fallback CSS reveal */
-.silhouette {
-  mask-position: bottom;
-  mask-size: contain;
-  mask-repeat: no-repeat;
 }
 
 .terrain-drift {

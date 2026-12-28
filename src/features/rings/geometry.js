@@ -1,16 +1,19 @@
 // Irisan kontur 3D mengelilingi kepala. Satuan: lebar foto = 1.
 // Dipakai bersama oleh SVG statis (server) dan canvas (animate.js).
 
-import { photo } from "@/content/photo";
+import { site } from "@/content/site";
 
 export const VIEW = { x: -0.3, y: -0.2, w: 1.6, h: 1.1 };
 
-export const HEAD = photo.head;
-const FACE = photo.face;
+// posisi dan ukuran diturunkan dari kepala pada gambar dasar
+const { width, head } = site.hero.base;
+const SIZE = (head.chin - head.top) / width;
+export const HEAD = { x: head.x / width, y: (head.top + head.chin) / 2 / width };
+const FACE = { x: HEAD.x, y: HEAD.y + SIZE * 0.15 };
 const SLICES = 13;
 const STEPS = 72;
-const HALF = photo.half;
-const RADIUS = photo.radius;
+const HALF = SIZE * 0.58;
+const RADIUS = SIZE * 0.58;
 const CAMERA = 2.2;
 
 const smooth = (v) => {
@@ -47,7 +50,7 @@ export function buildRings({ yaw = 0, pitch = 0.3, spread = 0 } = {}) {
     if (front) {
       // garis depan dipudarkan di sekitar wajah supaya wajah tetap jelas
       const d = Math.hypot((p.x + q.x) / 2 - FACE.x, (p.y + q.y) / 2 - FACE.y);
-      alpha *= 0.08 + 0.92 * smooth((d - 0.14) / 0.15);
+      alpha *= 0.08 + 0.92 * smooth((d - SIZE * 0.4) / (SIZE * 0.4));
     }
     const bucket = Math.round(alpha * 10) / 10;
     if (!bucket) return;

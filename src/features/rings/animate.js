@@ -55,7 +55,7 @@ export function animate({ root, area, back, front }) {
     const sway = Math.sin(time / 2600);
     if (noHover.matches) {
       target.yaw = sway * 0.55;
-      target.spread = Math.max(0, Math.sin(time / 3400)) ** 3 * 0.7;
+      target.spread = Math.max(0, Math.sin(time / 3400)) ** 3 * 0.3;
       target.pitch = 0.3;
     } else if (!target.near) {
       target.yaw = sway * 0.25;
