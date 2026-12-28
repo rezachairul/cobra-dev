@@ -27,14 +27,13 @@ export default function Hero() {
         <p className="mt-2 text-sm text-muted sm:text-base lg:mt-3 lg:text-xl">{t("tagline")}</p>
       </div>
 
-      <div
+      <Reveal
         className="absolute bottom-0 left-1/2 z-10 h-[min(74svh,calc((100svh-19.5rem)*0.98))] -translate-x-1/2 sm:h-[min(74svh,calc(100svh-24rem))] lg:h-[74svh]"
         style={{ aspectRatio: `${base.width} / ${base.height}` }}
+        labels={{ show: t("show"), hide: t("hide"), alt: t("revealAlt"), hintMouse: t("hintMouse"), hintTouch: t("hintTouch") }}
       >
-        <Reveal labels={{ show: t("show"), hide: t("hide"), alt: t("revealAlt") }}>
-          <Image src={base.src} alt={t("photoAlt")} fill preload fetchPriority="high" sizes="(min-width: 1024px) 70vw, 180vw" className="object-contain object-bottom" />
-        </Reveal>
-      </div>
+        <Image src={base.src} alt={t("photoAlt")} fill preload fetchPriority="high" sizes="(min-width: 1024px) 70vw, 180vw" className="object-contain object-bottom" />
+      </Reveal>
 
       <div className="absolute inset-x-4 bottom-6 z-30 flex flex-wrap items-end justify-between gap-3 sm:inset-x-8 lg:bottom-8">
         {building && (

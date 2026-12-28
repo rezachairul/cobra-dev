@@ -3,61 +3,95 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { createLiquid2D } from "./liquid";
-import { createLiquidGL } from "./liquidGL";
+import { createLiquid } from "./liquidGL";
 
 const { reveal, face } = site.hero;
-const SWEEP_MS = 1800;
-const SWEEP_EVERY_MS = 6000; // layar sentuh
 
-// Kursor/sentuhan menyingkap lapisan kedua di atas foto. Sekali saat dibuka ada
-// sapuan otomatis; di layar tanpa hover sapuan diulang berkala.
-function setup(root, canvas) {
-  const noHover = window.matchMedia("(hover: none)");
-  const img = root.querySelector("img");
-  const liquid = createLiquidGL(canvas, img, reveal.src) ?? createLiquid2D(canvas, img, reveal.src);
+// radius blob, sebagai bagian dari lebar potret
+const IDLE = 0.075;
+const BASE = 0.09;
+const FACE = 0.2;
+const OVER_LINK = 16; // piksel
+
+// damping yang tidak tergantung frame rate
+const damp = (from, to, rate, dt) => from + (to - from) * (1 - Math.exp(-dt * rate));
+const smooth = (from, to, v) => {
+  const t = Math.min(Math.max((v - from) / (to - from), 0), 1);
+  return t * t * (3 - 2 * t);
+};
+
+// Titik menempel di kursor, blob mengejar dan menyingkap lapisan kedua. Tanpa
+// pointer di hero, blob kecil bernapas di dekat wajah. Semua posisi ditulis
+// langsung dari satu requestAnimationFrame.
+function setup(stage, canvas, dot, hint) {
+  const section = stage.parentElement;
+  const liquid = createLiquid(canvas, stage.querySelector("img"), reveal.src);
   if (!liquid) return null;
 
-  const target = { x: face.x, y: face.y, on: false };
-  const pos = { x: face.x, y: face.y, strength: 0 };
+  const pointer = { x: 0, y: 0, active: false, mouse: false, overLink: false };
+  const blob = { x: 0, y: 0, radius: 0, vx: 0, vy: 0 };
+  let box = { x: 0, y: 0, width: 0, height: 0 };
   let frame = 0;
   let visible = false;
-  let sweep = null; // waktu mulai sapuan
-  let swept = false;
-  let timer = 0;
   let previous = 0;
+  let used = false;
 
-  // damping yang tidak tergantung frame rate
-  const damp = (from, to, rate, dt) => from + (to - from) * (1 - Math.exp(-dt * rate));
+  const layout = () => {
+    const outer = section.getBoundingClientRect();
+    const inner = stage.getBoundingClientRect();
+    box = { x: inner.left - outer.left, y: inner.top - outer.top, width: inner.width, height: inner.height };
+    liquid.resize(outer.width, outer.height, box);
+    hint.style.left = `${box.x + face.x * box.width}px`;
+    hint.style.top = `${box.y + (face.y + 0.25) * box.height}px`;
+    Object.assign(blob, { x: box.x + (face.x + 0.07) * box.width, y: box.y + face.y * box.height });
+  };
 
   const tick = (time) => {
     frame = 0;
     const dt = Math.min((time - (previous || time - 16)) / 1000, 0.05);
     previous = time;
-    if (!swept && liquid.ready()) {
-      swept = true;
-      sweep = time;
-      pos.x = face.x - 0.3;
-      pos.y = face.y;
+
+    const outer = section.getBoundingClientRect();
+    const x = pointer.x - outer.left;
+    const y = pointer.y - outer.top;
+    if (pointer.active && pointer.mouse) dot.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+    // tujuan blob: kursor, atau bernapas di dekat wajah
+    let targetX = box.x + (face.x + 0.07) * box.width;
+    let targetY = box.y + face.y * box.height;
+    let radius = box.width * IDLE * (1 + 0.22 * Math.sin(time / 450));
+    let nearFace = 0;
+    if (pointer.active) {
+      targetX = x;
+      targetY = y;
+      const distance = Math.hypot(x - box.x - face.x * box.width, y - box.y - face.y * box.height) / box.width;
+      nearFace = 1 - smooth(0.12, 0.28, distance);
+      radius = pointer.overLink ? OVER_LINK : box.width * (BASE + (FACE - BASE) * nearFace);
     }
-    let { x, y, on } = target;
-    if (sweep !== null) {
-      const t = (time - sweep) / SWEEP_MS;
-      if (t >= 1) sweep = null;
-      else {
-        x = face.x - 0.3 + 0.6 * t;
-        y = face.y + 0.05 * Math.sin(t * Math.PI * 2);
-        on = true;
-      }
-    }
-    // belum ada yang tersingkap: mulai langsung dari posisi kursor
-    if (on && pos.strength < 0.02) Object.assign(pos, { x, y });
-    pos.x = damp(pos.x, x, 10, dt);
-    pos.y = damp(pos.y, y, 10, dt);
-    pos.strength = damp(pos.strength, on ? 1 : 0, 8, dt);
-    const showing = liquid.draw(pos.x, pos.y, pos.strength, time, dt);
-    if (visible && (!swept || on || showing)) frame = requestAnimationFrame(tick);
-    else previous = 0;
+
+    const fromX = blob.x;
+    const fromY = blob.y;
+    blob.x = damp(blob.x, targetX, 9, dt);
+    blob.y = damp(blob.y, targetY, 9, dt);
+    blob.radius = damp(blob.radius, radius, 7, dt);
+    blob.vx = damp(blob.vx, (blob.x - fromX) / dt, 12, dt);
+    blob.vy = damp(blob.vy, (blob.y - fromY) / dt, 12, dt);
+    const speed = Math.hypot(blob.vx, blob.vy);
+
+    liquid.draw(
+      {
+        x: blob.x,
+        y: blob.y,
+        radius: blob.radius,
+        stretch: Math.min(speed / 2200, 0.6),
+        dirX: speed > 1 ? blob.vx / speed : 1,
+        dirY: speed > 1 ? blob.vy / speed : 0,
+        slices: smooth(BASE, FACE, blob.radius / box.width),
+      },
+      time,
+    );
+    if (!used && liquid.ready()) hint.style.opacity = 1;
+    if (visible) frame = requestAnimationFrame(tick);
   };
 
   const start = () => {
@@ -69,50 +103,60 @@ function setup(root, canvas) {
     previous = 0;
   };
 
+  const showCursor = (on) => {
+    section.toggleAttribute("data-cursor", on);
+    dot.style.opacity = on ? 1 : 0;
+  };
+
   const onMove = (e) => {
-    const rect = root.getBoundingClientRect();
-    target.x = (e.clientX - rect.left) / rect.width;
-    target.y = (e.clientY - rect.top) / rect.height;
-    target.on = true;
-    sweep = null;
-    start();
+    pointer.x = e.clientX;
+    pointer.y = e.clientY;
+    pointer.active = true;
+    pointer.mouse = e.pointerType !== "touch";
+    pointer.overLink = Boolean(e.target.closest("a, button"));
+    showCursor(pointer.mouse);
+    used = true;
+    hint.style.opacity = 0;
   };
   // pointercancel terjadi saat sentuhan berubah menjadi scroll
   const onLeave = () => {
-    target.on = false;
-    start();
+    pointer.active = false;
+    showCursor(false);
   };
-  const onUp = (e) => e.pointerType !== "mouse" && onLeave();
+  const onUp = (e) => e.pointerType === "touch" && onLeave();
 
+  const resizeObserver = new ResizeObserver(layout);
+  resizeObserver.observe(section);
+  resizeObserver.observe(stage);
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     if (visible) start();
     else stop();
   });
-  observer.observe(root);
+  observer.observe(section);
 
   const events = { pointermove: onMove, pointerdown: onMove, pointerup: onUp, pointerleave: onLeave, pointercancel: onLeave };
-  Object.entries(events).forEach(([name, handler]) => root.addEventListener(name, handler));
-
-  timer = window.setInterval(() => {
-    if (!noHover.matches || target.on) return;
-    sweep = performance.now();
-    start();
-  }, SWEEP_EVERY_MS);
+  Object.entries(events).forEach(([name, handler]) => section.addEventListener(name, handler));
 
   return () => {
     stop();
-    window.clearInterval(timer);
+    showCursor(false);
+    hint.style.opacity = 0;
     liquid.destroy();
+    resizeObserver.disconnect();
     observer.disconnect();
-    Object.entries(events).forEach(([name, handler]) => root.removeEventListener(name, handler));
+    Object.entries(events).forEach(([name, handler]) => section.removeEventListener(name, handler));
   };
 }
 
-export default function Reveal({ children, labels }) {
-  const rootRef = useRef(null);
+// Harus menjadi anak langsung <section> hero: kanvas, titik, dan petunjuk
+// menutupi seluruh section, children menempati kotak potret.
+export default function Reveal({ children, className, style, labels }) {
+  const stageRef = useRef(null);
   const canvasRef = useRef(null);
-  // cadangan (reduced motion atau canvas gagal): crossfade lewat tombol
+  const dotRef = useRef(null);
+  const hintRef = useRef(null);
+  // cadangan (reduced motion atau WebGL gagal): tombol penukar gambar
   const [fallback, setFallback] = useState(false);
   const [swapped, setSwapped] = useState(false);
 
@@ -124,12 +168,12 @@ export default function Reveal({ children, labels }) {
 
     const apply = () => {
       destroy?.();
-      destroy = reduced.matches ? null : setup(rootRef.current, canvasRef.current);
+      destroy = reduced.matches ? null : setup(stageRef.current, canvasRef.current, dotRef.current, hintRef.current);
       setFallback(!destroy);
       if (destroy) setSwapped(false);
     };
     const schedule = () => {
-      // tunggu halaman selesai memuat supaya sapuan pertama tidak menghambat
+      // tunggu halaman selesai memuat supaya efek tidak menghambat
       timer = window.setTimeout(() => {
         if (window.requestIdleCallback) idle = window.requestIdleCallback(apply, { timeout: 1500 });
         else apply();
@@ -151,20 +195,24 @@ export default function Reveal({ children, labels }) {
 
   return (
     <>
-      {/* touch-pan-y: geser vertikal tetap menggulir halaman */}
-      <div ref={rootRef} data-reveal className="relative size-full touch-pan-y">
-        <div className={`crossfade relative size-full ${swapped ? "opacity-0" : ""}`}>{children}</div>
+      <div ref={stageRef} data-reveal className={className} style={style}>
+        <div className={`relative size-full transition-opacity duration-300 ${swapped ? "opacity-0" : ""}`}>{children}</div>
         {fallback && (
-          <Image src={reveal.src} alt={swapped ? labels.alt : ""} aria-hidden={!swapped} fill unoptimized className={`crossfade object-contain ${swapped ? "" : "opacity-0"}`} />
+          <Image src={reveal.src} alt={swapped ? labels.alt : ""} aria-hidden={!swapped} fill unoptimized className={`object-contain transition-opacity duration-300 ${swapped ? "" : "opacity-0"}`} />
         )}
-        <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" />
       </div>
+      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 size-full" />
+      <span ref={dotRef} aria-hidden="true" className="pointer-events-none absolute -left-1 -top-1 z-40 size-2 rounded-full bg-accent opacity-0 ring-2 ring-bg" />
+      <p ref={hintRef} aria-hidden="true" className="pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-surface/90 px-4 py-2 font-label text-xs uppercase tracking-widest text-accent opacity-0">
+        <span className="[@media(hover:none)]:hidden">{labels.hintMouse}</span>
+        <span className="hidden [@media(hover:none)]:inline">{labels.hintTouch}</span>
+      </p>
       {fallback && (
         <button
           type="button"
           aria-pressed={swapped}
           onClick={() => setSwapped(!swapped)}
-          className="absolute bottom-6 left-1/2 z-30 min-h-11 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-surface/90 px-4 font-label text-xs uppercase tracking-widest text-accent backdrop-blur-md lg:bottom-8"
+          className="absolute bottom-24 left-1/2 z-30 min-h-11 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-surface/90 px-4 font-label text-xs uppercase tracking-widest text-accent backdrop-blur-md lg:bottom-8"
         >
           {swapped ? labels.hide : labels.show}
         </button>

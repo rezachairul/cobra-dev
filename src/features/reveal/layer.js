@@ -1,5 +1,5 @@
 // Isi lapisan yang tersingkap (surface + garis kontur + gambar reveal),
-// dipakai bersama oleh versi WebGL dan Canvas 2D. Digambar sekali, ulang hanya
+// yang dipakai sebagai texture WebGL. Digambar sekali, ulang hanya
 // saat ukuran atau tema berubah.
 // base = <img> foto yang sudah dimuat halaman, supaya tidak diunduh dua kali
 export function createLayer(base, revealUrl, onPaint) {

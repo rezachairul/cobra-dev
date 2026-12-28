@@ -29,6 +29,8 @@
     "show": "Show Ouja",
     "hide": "Show photo",
     "revealAlt": "Illustration of Kamen Rider Ouja",
+    "hintMouse": "Move your cursor",
+    "hintTouch": "Touch the photo",
     "building": "Currently Building",
     "cvIn": "Download CV ({language})",
     "language": {

@@ -69,9 +69,10 @@ body {
   }
 }
 
-/* crossfade hero; hanya opasitas, jadi tetap dipakai saat reduced motion */
-.crossfade {
-  transition: opacity 0.4s !important;
+/* kursor khusus hero menggantikan kursor sistem */
+[data-cursor],
+[data-cursor] * {
+  cursor: none;
 }
 
 /* Latar: garis kontur */
