@@ -52,6 +52,10 @@ export default async function LocaleLayout({ children, params }) {
   return (
     <html lang={locale} suppressHydrationWarning>
       <body className={`${display.variable} ${label.variable} antialiased`}>
+        {/* garis kontur sebagai latar seluruh halaman */}
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+          <div className="terrain-lines terrain-drift absolute -inset-[8%] bg-accent opacity-25" />
+        </div>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <NextIntlClientProvider messages={{ nav, header, error }}>{children}</NextIntlClientProvider>
         </ThemeProvider>

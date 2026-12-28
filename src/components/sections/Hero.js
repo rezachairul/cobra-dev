@@ -16,8 +16,6 @@ export default function Hero() {
 
   return (
     <section id="top" className="relative isolate h-svh min-h-[36rem] overflow-hidden">
-      <div aria-hidden="true" className="terrain-lines terrain-drift absolute -inset-[8%] -z-10 bg-accent opacity-15" />
-
       <h1 className="absolute left-4 top-20 z-30 font-display text-[clamp(4rem,1rem+12.5vw,6rem)] font-bold uppercase leading-[0.86] tracking-tight sm:left-8 lg:top-28 lg:text-[clamp(4.5rem,7.8vw,11rem)]">
         {t("name").split(" ").map((word) => (
           <span key={word} className="block">{word} </span>
@@ -30,7 +28,7 @@ export default function Hero() {
       </div>
 
       <div
-        className="absolute bottom-0 left-1/2 z-10 h-[min(83svh,calc((100svh-19.5rem)*1.06))] -translate-x-1/2 sm:h-[min(83svh,calc(100svh-22.5rem))] lg:h-[83svh]"
+        className="absolute bottom-0 left-1/2 z-10 h-[min(74svh,calc((100svh-19.5rem)*0.98))] -translate-x-1/2 sm:h-[min(74svh,calc(100svh-24rem))] lg:h-[74svh]"
         style={{ aspectRatio: `${base.width} / ${base.height}` }}
       >
         <Reveal labels={{ show: t("show"), hide: t("hide"), alt: t("revealAlt") }}>
