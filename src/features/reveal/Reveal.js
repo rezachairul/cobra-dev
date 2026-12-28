@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
-import { createLiquid } from "./liquid";
+import { createLiquid2D } from "./liquid";
+import { createLiquidGL } from "./liquidGL";
 
 const { reveal, face } = site.hero;
 const SWEEP_MS = 1800;
@@ -13,7 +14,8 @@ const SWEEP_EVERY_MS = 6000; // layar sentuh
 // sapuan otomatis; di layar tanpa hover sapuan diulang berkala.
 function setup(root, canvas) {
   const noHover = window.matchMedia("(hover: none)");
-  const liquid = createLiquid(canvas, root.querySelector("img"), reveal.src);
+  const img = root.querySelector("img");
+  const liquid = createLiquidGL(canvas, img, reveal.src) ?? createLiquid2D(canvas, img, reveal.src);
   if (!liquid) return null;
 
   const target = { x: face.x, y: face.y, on: false };
@@ -23,9 +25,15 @@ function setup(root, canvas) {
   let sweep = null; // waktu mulai sapuan
   let swept = false;
   let timer = 0;
+  let previous = 0;
+
+  // damping yang tidak tergantung frame rate
+  const damp = (from, to, rate, dt) => from + (to - from) * (1 - Math.exp(-dt * rate));
 
   const tick = (time) => {
     frame = 0;
+    const dt = Math.min((time - (previous || time - 16)) / 1000, 0.05);
+    previous = time;
     if (!swept && liquid.ready()) {
       swept = true;
       sweep = time;
@@ -42,11 +50,14 @@ function setup(root, canvas) {
         on = true;
       }
     }
-    pos.x += (x - pos.x) * 0.14;
-    pos.y += (y - pos.y) * 0.14;
-    pos.strength += ((on ? 1 : 0) - pos.strength) * 0.12;
-    const showing = liquid.draw(pos.x, pos.y, pos.strength, time);
+    // belum ada yang tersingkap: mulai langsung dari posisi kursor
+    if (on && pos.strength < 0.02) Object.assign(pos, { x, y });
+    pos.x = damp(pos.x, x, 10, dt);
+    pos.y = damp(pos.y, y, 10, dt);
+    pos.strength = damp(pos.strength, on ? 1 : 0, 8, dt);
+    const showing = liquid.draw(pos.x, pos.y, pos.strength, time, dt);
     if (visible && (!swept || on || showing)) frame = requestAnimationFrame(tick);
+    else previous = 0;
   };
 
   const start = () => {
@@ -55,6 +66,7 @@ function setup(root, canvas) {
   const stop = () => {
     cancelAnimationFrame(frame);
     frame = 0;
+    previous = 0;
   };
 
   const onMove = (e) => {
