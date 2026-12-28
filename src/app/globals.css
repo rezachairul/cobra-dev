@@ -37,6 +37,8 @@
   --color-border: var(--border);
   --font-sans: var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-space), system-ui, sans-serif;
+  --font-label: var(--font-jet), ui-monospace, monospace;
 }
 
 html {
@@ -73,9 +75,31 @@ body {
 }
 
 .portrait-lines {
-  mask: url("/images/portrait.svg") center / cover no-repeat;
+  mask-position: center;
+  mask-size: cover;
+  mask-repeat: no-repeat;
 }
 
 .terrain-lines {
   mask: url("/images/terrain.svg") center / cover no-repeat;
+}
+
+/* siluet foto untuk fallback CSS reveal */
+.silhouette {
+  mask-position: bottom;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.terrain-drift {
+  animation: drift 45s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  from {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+  }
+  to {
+    transform: translate3d(3%, 2%, 0) scale(1.05);
+  }
 }

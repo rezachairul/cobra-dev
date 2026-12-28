@@ -73,7 +73,7 @@ Semua isi `public/` bisa diunduh siapa saja. Periksa dulu data pribadi di PDF.
 | Skill | `src/content/skills.js` |
 | Urutan timeline | `src/content/experience.js` |
 | Playground, Currently Building | `src/content/playground.js` (kosong = disembunyikan) |
-| Foto hero | `public/images/reza.jpg` (rasio 3:4), lalu `python3 scripts/contours.py` (butuh Pillow) |
+| Foto hero | `src/content/photo.js` (file, ukuran, posisi kepala). PNG/WebP transparan di `public/images/`, lalu `python3 scripts/contours.py` (butuh Pillow) |
 
 ## Struktur
 
@@ -81,6 +81,7 @@ Semua isi `public/` bisa diunduh siapa saja. Periksa dulu data pribadi di PDF.
 src/app/[locale]/    halaman per bahasa
 src/components/      layout, sections, ui
 src/features/reveal/ efek peta di hero
+src/features/rings/  wireframe 3D di sekitar kepala
 src/content/         data
 src/messages/        terjemahan
 ```

@@ -42,22 +42,25 @@ def contours(grid, levels):
                 paths.append(line[::2] + ([line[-1]] if len(line) % 2 == 0 else []))
     return paths
 
-def svg(out, paths, w, h, extra=""):
+def svg(out, paths, w, h, extra="", width=".45", attrs=""):
     d = "".join("M" + "L".join(f"{x:g} {y:g}" for x, y in p) for p in paths)
     with open(out, "w") as f:
         f.write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w - 1} {h - 1}" preserveAspectRatio="xMidYMid slice" '
-                f'fill="none" stroke="#000">{extra}<path stroke-width=".45" d="{d}"/></svg>\n')
+                f'fill="none" stroke="#000">{extra}<path stroke-width="{width}" {attrs} d="{d}"/></svg>\n')
 
-# potret
-W, H = 151, 201
-img = Image.open("public/images/reza.jpg").convert("L").resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.4))
-grid = [[img.getpixel((x, y)) for x in range(W)] for y in range(H)]
-graticule = "".join(f"M{x} 0V{H}" for x in range(25, W, 25)) + "".join(f"M0 {y}H{W}" for y in range(25, H, 25))
-svg("public/images/portrait.svg", contours(grid, range(28, 250, 26)), W, H, f'<path stroke-width=".25" stroke-dasharray="1 2" d="{graticule}"/>')
+# potret: satu file garis per foto (lihat src/content/photo.js)
+for source, out in [("reza-cutout.webp", "portrait.svg"), ("reza-studio.webp", "portrait-studio.svg")]:
+    cut = Image.open(f"public/images/{source}").convert("RGBA")
+    W, H = 151, round(151 * cut.height / cut.width)
+    flat = Image.alpha_composite(Image.new("RGBA", cut.size, (0, 0, 0, 255)), cut).convert("L")
+    img = flat.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.4))
+    grid = [[img.getpixel((x, y)) for x in range(W)] for y in range(H)]
+    graticule = "".join(f"M{x} 0V{H}" for x in range(25, W, 25)) + "".join(f"M0 {y}H{W}" for y in range(25, H, 25))
+    svg(f"public/images/{out}", contours(grid, range(28, 250, 26)), W, H, f'<path stroke-width=".25" stroke-dasharray="1 2" d="{graticule}"/>')
 
 # latar
 random.seed(7)
 W, H = 161, 101
 peaks = [(random.uniform(0, W), random.uniform(0, H), random.uniform(14, 34), random.uniform(-1, 1)) for _ in range(14)]
 grid = [[sum(a * math.exp(-((x - px) ** 2 + (y - py) ** 2) / (r * r)) for px, py, r, a in peaks) for x in range(W)] for y in range(H)]
-svg("public/images/terrain.svg", contours(grid, [i / 7 for i in range(-10, 11)]), W, H)
+svg("public/images/terrain.svg", contours(grid, [i / 7 for i in range(-10, 11)]), W, H, width="1", attrs='vector-effect="non-scaling-stroke"')

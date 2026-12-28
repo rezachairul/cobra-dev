@@ -4,7 +4,8 @@
 
 const BLOBS = 7;
 
-export function createLiquid(canvas, imageUrl) {
+// silhouette = <img> foto yang sudah dimuat halaman, supaya tidak diunduh dua kali
+export function createLiquid(canvas, imageUrl, silhouette) {
   const ctx = canvas.getContext("2d");
   const layer = document.createElement("canvas");
   const layerCtx = layer.getContext("2d");
@@ -18,7 +19,7 @@ export function createLiquid(canvas, imageUrl) {
 
   // Lapisan peta digambar sekali, ulang hanya saat ukuran atau tema berubah.
   const paintLayer = () => {
-    if (!width || !lines.complete || !lines.naturalWidth) return;
+    if (!width || !lines.naturalWidth || !silhouette.naturalWidth) return;
     const style = getComputedStyle(document.documentElement);
     layerCtx.globalCompositeOperation = "source-over";
     layerCtx.clearRect(0, 0, width, height);
@@ -29,6 +30,12 @@ export function createLiquid(canvas, imageUrl) {
     layerCtx.globalCompositeOperation = "destination-over";
     layerCtx.fillStyle = style.getPropertyValue("--surface");
     layerCtx.fillRect(0, 0, width, height);
+    // hanya di dalam siluet (object-contain, menempel di bawah)
+    const scale = Math.min(width / silhouette.naturalWidth, height / silhouette.naturalHeight);
+    const w = silhouette.naturalWidth * scale;
+    const h = silhouette.naturalHeight * scale;
+    layerCtx.globalCompositeOperation = "destination-in";
+    layerCtx.drawImage(silhouette, (width - w) / 2, height - h, w, h);
   };
 
   const resize = () => {
@@ -42,6 +49,8 @@ export function createLiquid(canvas, imageUrl) {
 
   lines.onload = () => !destroyed && paintLayer();
   lines.src = imageUrl;
+  const onPhotoLoad = () => !destroyed && paintLayer();
+  silhouette.addEventListener("load", onPhotoLoad);
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(canvas);
@@ -81,6 +90,7 @@ export function createLiquid(canvas, imageUrl) {
     },
     destroy() {
       destroyed = true;
+      silhouette.removeEventListener("load", onPhotoLoad);
       resizeObserver.disconnect();
       themeObserver.disconnect();
     },
