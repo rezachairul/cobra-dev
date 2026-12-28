@@ -25,7 +25,10 @@
     "tagline": "Saya membangun aplikasi web dan platform geospasial yang mengubah data kompleks menjadi solusi digital interaktif.",
     "projects": "Lihat Proyek",
     "cv": "Unduh CV",
-    "photoAlt": "Potret Reza Chairul berjaket denim dengan tangan bersedekap",
+    "photoAlt": "Potret Reza Chairul berjaket denim",
+    "show": "Tampilkan Ouja",
+    "hide": "Tampilkan foto",
+    "revealAlt": "Ilustrasi Kamen Rider Ouja",
     "building": "Sedang Dikerjakan",
     "cvIn": "Unduh CV ({language})",
     "language": {
@@ -123,9 +126,6 @@
   "playground": {
     "title": "Playground",
     "todo": "TODO: isi eksperimen dan open source"
-  },
-  "building": {
-    "todo": "TODO: sedang membangun apa?"
   },
   "contact": {
     "title": "Kontak",

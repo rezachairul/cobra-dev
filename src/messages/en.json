@@ -25,7 +25,10 @@
     "tagline": "I build web applications and geospatial platforms that turn complex data into interactive digital solutions.",
     "projects": "View Projects",
     "cv": "Download CV",
-    "photoAlt": "Portrait of Reza Chairul in a denim jacket with arms crossed",
+    "photoAlt": "Portrait of Reza Chairul in a denim jacket",
+    "show": "Show Ouja",
+    "hide": "Show photo",
+    "revealAlt": "Illustration of Kamen Rider Ouja",
     "building": "Currently Building",
     "cvIn": "Download CV ({language})",
     "language": {
@@ -123,9 +126,6 @@
   "playground": {
     "title": "Playground",
     "todo": "TODO: add experiments and open source work"
-  },
-  "building": {
-    "todo": "TODO: what are you building now?"
   },
   "contact": {
     "title": "Contact",

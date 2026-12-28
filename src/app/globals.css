@@ -69,6 +69,11 @@ body {
   }
 }
 
+/* crossfade hero; hanya opasitas, jadi tetap dipakai saat reduced motion */
+.crossfade {
+  transition: opacity 0.4s !important;
+}
+
 /* Hero: kontur latar */
 .terrain-lines {
   mask: url("/images/terrain.svg") center / cover no-repeat;

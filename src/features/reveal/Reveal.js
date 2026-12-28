@@ -1,47 +1,52 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { createLiquid } from "./liquid";
 
-const RADIUS = 0.27; // relatif terhadap lebar gambar
-const { base, reveal } = site.hero;
-const HEAD_X = base.head.x / base.width;
-const HEAD_Y = (base.head.top + base.head.chin) / 2 / base.height;
+const { reveal, face } = site.hero;
+const SWEEP_MS = 1800;
+const SWEEP_EVERY_MS = 6000; // layar sentuh
 
-// Kursor/sentuhan menyingkap lapisan kedua di atas foto. Di layar tanpa hover,
-// lapisan bergerak otomatis. Dimuat setelah halaman diam; tidak dimuat sama
-// sekali jika prefers-reduced-motion.
+// Kursor/sentuhan menyingkap lapisan kedua di atas foto. Sekali saat dibuka ada
+// sapuan otomatis; di layar tanpa hover sapuan diulang berkala.
 function setup(root, canvas) {
   const noHover = window.matchMedia("(hover: none)");
-  const liquid = createLiquid(canvas, root.querySelector("img"), base, reveal);
+  const liquid = createLiquid(canvas, root.querySelector("img"), reveal.src);
   if (!liquid) return null;
 
-  const target = { x: HEAD_X, y: HEAD_Y, on: false };
-  const pos = { x: HEAD_X, y: HEAD_Y, r: 0 };
+  const target = { x: face.x, y: face.y, on: false };
+  const pos = { x: face.x, y: face.y, strength: 0 };
   let frame = 0;
   let visible = false;
-  let lastInput = performance.now();
-
-  const draw = (time) => liquid.draw(pos.x, pos.y, pos.r, time);
+  let sweep = null; // waktu mulai sapuan
+  let swept = false;
+  let timer = 0;
 
   const tick = (time) => {
     frame = 0;
-    if (noHover.matches && time - lastInput > 2500) {
-      target.x = HEAD_X + 0.2 * Math.sin(time / 1700);
-      target.y = HEAD_Y + 0.12 + 0.14 * Math.sin(time / 2300);
-      target.on = true;
+    if (!swept && liquid.ready()) {
+      swept = true;
+      sweep = time;
+      pos.x = face.x - 0.3;
+      pos.y = face.y;
     }
-    pos.x += (target.x - pos.x) * 0.12;
-    pos.y += (target.y - pos.y) * 0.12;
-    pos.r += ((target.on ? RADIUS : 0) - pos.r) * 0.1;
-    draw(time);
-    // berhenti saat sudah tertutup dan tidak ada input
-    if (visible && (noHover.matches || target.on || pos.r > 0.002)) frame = requestAnimationFrame(tick);
-    else if (!target.on) {
-      pos.r = 0;
-      draw(time);
+    let { x, y, on } = target;
+    if (sweep !== null) {
+      const t = (time - sweep) / SWEEP_MS;
+      if (t >= 1) sweep = null;
+      else {
+        x = face.x - 0.3 + 0.6 * t;
+        y = face.y + 0.05 * Math.sin(t * Math.PI * 2);
+        on = true;
+      }
     }
+    pos.x += (x - pos.x) * 0.14;
+    pos.y += (y - pos.y) * 0.14;
+    pos.strength += ((on ? 1 : 0) - pos.strength) * 0.12;
+    const showing = liquid.draw(pos.x, pos.y, pos.strength, time);
+    if (visible && (!swept || on || showing)) frame = requestAnimationFrame(tick);
   };
 
   const start = () => {
@@ -57,77 +62,101 @@ function setup(root, canvas) {
     target.x = (e.clientX - rect.left) / rect.width;
     target.y = (e.clientY - rect.top) / rect.height;
     target.on = true;
-    lastInput = performance.now();
+    sweep = null;
     start();
   };
+  // pointercancel terjadi saat sentuhan berubah menjadi scroll
   const onLeave = () => {
-    // di layar sentuh animasi otomatis mengambil alih lagi
-    if (noHover.matches) return;
     target.on = false;
     start();
   };
+  const onUp = (e) => e.pointerType !== "mouse" && onLeave();
 
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (!visible) stop();
-    else if (noHover.matches || target.on) start();
+    if (visible) start();
+    else stop();
   });
-
   observer.observe(root);
-  root.addEventListener("pointermove", onMove);
-  root.addEventListener("pointerdown", onMove);
-  root.addEventListener("pointerleave", onLeave);
+
+  const events = { pointermove: onMove, pointerdown: onMove, pointerup: onUp, pointerleave: onLeave, pointercancel: onLeave };
+  Object.entries(events).forEach(([name, handler]) => root.addEventListener(name, handler));
+
+  timer = window.setInterval(() => {
+    if (!noHover.matches || target.on) return;
+    sweep = performance.now();
+    start();
+  }, SWEEP_EVERY_MS);
 
   return () => {
     stop();
-    pos.r = 0;
-    draw(0);
+    window.clearInterval(timer);
     liquid.destroy();
     observer.disconnect();
-    root.removeEventListener("pointermove", onMove);
-    root.removeEventListener("pointerdown", onMove);
-    root.removeEventListener("pointerleave", onLeave);
+    Object.entries(events).forEach(([name, handler]) => root.removeEventListener(name, handler));
   };
 }
 
-export default function Reveal({ children, className = "" }) {
+export default function Reveal({ children, labels }) {
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
+  // cadangan (reduced motion atau canvas gagal): crossfade lewat tombol
+  const [fallback, setFallback] = useState(false);
+  const [swapped, setSwapped] = useState(false);
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let destroy = null;
     let timer = 0;
+    let idle = 0;
 
-    const init = () => {
-      if (!destroy && !reduced.matches) destroy = setup(rootRef.current, canvasRef.current);
+    const apply = () => {
+      destroy?.();
+      destroy = reduced.matches ? null : setup(rootRef.current, canvasRef.current);
+      setFallback(!destroy);
+      if (destroy) setSwapped(false);
     };
     const schedule = () => {
-      timer = window.setTimeout(init, 1500);
-    };
-    const onMotionChange = () => {
-      if (!reduced.matches) return init();
-      destroy?.();
-      destroy = null;
+      // tunggu halaman selesai memuat supaya sapuan pertama tidak menghambat
+      timer = window.setTimeout(() => {
+        if (window.requestIdleCallback) idle = window.requestIdleCallback(apply, { timeout: 1500 });
+        else apply();
+      }, 2500);
     };
 
     if (document.readyState === "complete") schedule();
     else window.addEventListener("load", schedule, { once: true });
-    reduced.addEventListener("change", onMotionChange);
+    reduced.addEventListener("change", apply);
 
     return () => {
       window.clearTimeout(timer);
+      if (idle) window.cancelIdleCallback?.(idle);
       window.removeEventListener("load", schedule);
-      reduced.removeEventListener("change", onMotionChange);
+      reduced.removeEventListener("change", apply);
       destroy?.();
     };
   }, []);
 
   return (
-    // touch-pan-y: geser vertikal tetap menggulir halaman
-    <div ref={rootRef} data-reveal className={`touch-pan-y ${className}`}>
-      {children}
-      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full motion-reduce:hidden" />
-    </div>
+    <>
+      {/* touch-pan-y: geser vertikal tetap menggulir halaman */}
+      <div ref={rootRef} data-reveal className="relative size-full touch-pan-y">
+        <div className={`crossfade relative size-full ${swapped ? "opacity-0" : ""}`}>{children}</div>
+        {fallback && (
+          <Image src={reveal.src} alt={swapped ? labels.alt : ""} aria-hidden={!swapped} fill unoptimized className={`crossfade object-contain ${swapped ? "" : "opacity-0"}`} />
+        )}
+        <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 size-full" />
+      </div>
+      {fallback && (
+        <button
+          type="button"
+          aria-pressed={swapped}
+          onClick={() => setSwapped(!swapped)}
+          className="absolute bottom-6 left-1/2 z-30 min-h-11 -translate-x-1/2 whitespace-nowrap rounded-full border border-border bg-surface/90 px-4 font-label text-xs uppercase tracking-widest text-accent backdrop-blur-md lg:bottom-8"
+        >
+          {swapped ? labels.hide : labels.show}
+        </button>
+      )}
+    </>
   );
 }
