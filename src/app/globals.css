@@ -69,12 +69,6 @@ body {
   }
 }
 
-/* kursor khusus hero menggantikan kursor sistem */
-[data-cursor],
-[data-cursor] * {
-  cursor: none;
-}
-
 /* Latar: garis kontur */
 .terrain-lines {
   mask: url("/images/terrain.svg") center / cover no-repeat;
